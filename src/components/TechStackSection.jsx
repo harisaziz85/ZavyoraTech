@@ -785,14 +785,11 @@ export default function TechStackSection() {
         {/* LEFT COLUMN: Interactive Technology Grid Card */}
         <div className="lg:col-span-6 p-6 sm:p-8 rounded-[32px] glassy-card border border-slate-800/80 backdrop-blur-2xl shadow-2xl flex flex-col justify-between">
           <div>
-            {/* Ambient Top Bar */}
-            <div className="w-full flex items-center justify-between mb-6 pb-4 border-b border-slate-800/70 text-[11px] font-mono text-slate-400 tracking-wider">
-              <span className="flex items-center gap-2 text-[#00A7E1]">
-                <span className="w-2 h-2 rounded-full bg-[#00A7E1] animate-ping" />
-                STACK MATRIX // {categories.find(c => c.id === activeTab)?.label}
-              </span>
-              <span className="text-slate-500 font-semibold tracking-wider">
-                {activeTechs.length} NODES
+            {/* Top Title Bar */}
+            <div className="w-full flex items-center justify-between mb-6 pb-4 border-b border-slate-800/70 text-xs font-semibold text-slate-300">
+              <span className="flex items-center gap-2 text-white">
+                <span className="w-2 h-2 rounded-full bg-[#00A7E1]" />
+                {categories.find(c => c.id === activeTab)?.label} Technologies
               </span>
             </div>
 
@@ -908,7 +905,6 @@ export default function TechStackSection() {
                     >
                       {displayTech.catLabel}
                     </span>
-                    <span className="text-slate-500 text-[11px] font-mono hidden sm:inline">&bull; Enterprise Grade</span>
                   </div>
 
                   <h3 className="font-varino text-xl sm:text-2xl text-white tracking-wide">
@@ -953,20 +949,6 @@ export default function TechStackSection() {
               </div>
             </motion.div>
           </AnimatePresence>
-
-          {/* Bottom Card Footer with Ready Indicator */}
-          <div className="relative z-10 pt-4 border-t border-slate-800/70 flex items-center justify-between text-xs font-mono">
-            <span className="text-slate-500 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              STATUS: PRODUCTION DEPLOYED
-            </span>
-            <span 
-              className="font-bold tracking-wider"
-              style={{ color: displayTech.color }}
-            >
-              {displayTech.name} READY
-            </span>
-          </div>
 
         </div>
 
