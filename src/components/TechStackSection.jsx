@@ -860,12 +860,6 @@ export default function TechStackSection() {
               })}
             </div>
           </div>
-
-          {/* Helper Micro-copy */}
-          <div className="mt-6 pt-4 border-t border-slate-800/70 flex items-center justify-between text-xs font-mono text-slate-500">
-            <span>&bull; Click or hover any icon to preview details</span>
-            <span className="text-[#00A7E1] font-medium hidden sm:inline">LIVE INSPECTOR</span>
-          </div>
         </div>
 
         {/* RIGHT COLUMN: Real-Time Dedicated Technology Details Inspector Card */}

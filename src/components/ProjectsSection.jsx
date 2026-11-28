@@ -219,7 +219,7 @@ export default function ProjectsSection() {
           CMS PROJECT GALLERY
         </h2>
         <p className="text-sm sm:text-base text-slate-300 font-light max-w-2xl leading-relaxed">
-          Curved interactive portfolio gallery. Drag vertically, use keyboard arrows, or select on the arc track to explore our software deliverables.
+          Explore our portfolio of high-concurrency cloud infrastructures, agentic AI engines, fintech apps, and enterprise SaaS platforms.
         </p>
       </motion.div>
 
@@ -442,11 +442,6 @@ export default function ProjectsSection() {
                 </motion.div>
               );
             })}
-          </div>
-
-          {/* Bottom Hint */}
-          <div className="absolute bottom-4 left-8 text-[11px] font-mono text-slate-600 uppercase tracking-widest pointer-events-none">
-            DRAG VERTICALLY &bull; SCROLL &bull; ARROWS
           </div>
 
         </div>
