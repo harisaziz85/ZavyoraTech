@@ -78,7 +78,7 @@ export default function Footer() {
             <ArrowRight className="w-4 h-4 relative z-10" />
           </Link>
           <a
-            href="tel:+923000000000"
+            href="tel:03291525284"
             className="px-7 py-4 rounded-full glassy-btn-secondary text-slate-200 hover:text-white font-medium text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Phone className="w-4 h-4 text-[#00A7E1] relative z-10" />
@@ -106,13 +106,13 @@ export default function Footer() {
               <Mail className="w-4 h-4 text-[#00A7E1] shrink-0" />
               <span>info@zavyoratech.com</span>
             </a>
-            <a href="tel:+9251000000" className="flex items-center gap-3 hover:text-[#00A7E1] transition-colors">
+            <a href="tel:03291525284" className="flex items-center gap-3 hover:text-[#00A7E1] transition-colors">
               <Phone className="w-4 h-4 text-[#00A7E1] shrink-0" />
-              <span>+92 (51) 890-TECH</span>
+              <span>+92 329 1525284</span>
             </a>
             <div className="flex items-center gap-3 text-slate-300">
               <MapPin className="w-4 h-4 text-[#00A7E1] shrink-0" />
-              <span>Islamabad &bull; Global Remote Services</span>
+              <span>Rehmat Plaza, Sargodha</span>
             </div>
           </div>
 

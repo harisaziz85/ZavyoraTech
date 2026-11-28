@@ -106,7 +106,7 @@ export default function ContactSection() {
             {/* Direct Contact Cards */}
             <div className="flex flex-col gap-4 mb-8">
               <a 
-                href="mailto:contact@zavyoratech.com" 
+                href="mailto:info@zavyoratech.com" 
                 className="group flex items-center gap-4 p-4 rounded-2xl glassy-card border border-slate-800/80 hover:border-[#00A7E1]/60 transition-all cursor-pointer"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#00A7E1]/15 border border-[#00A7E1]/40 flex items-center justify-center text-[#00A7E1] group-hover:scale-105 transition-transform shrink-0">
@@ -114,12 +114,12 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">Direct Inquiry</span>
-                  <span className="text-sm font-semibold text-white group-hover:text-[#00A7E1] transition-colors">contact@zavyoratech.com</span>
+                  <span className="text-sm font-semibold text-white group-hover:text-[#00A7E1] transition-colors">info@zavyoratech.com</span>
                 </div>
               </a>
 
               <a 
-                href="tel:+92518908324" 
+                href="tel:03291525284" 
                 className="group flex items-center gap-4 p-4 rounded-2xl glassy-card border border-slate-800/80 hover:border-[#00A7E1]/60 transition-all cursor-pointer"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#00A7E1]/15 border border-[#00A7E1]/40 flex items-center justify-center text-[#00A7E1] group-hover:scale-105 transition-transform shrink-0">
@@ -127,7 +127,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">Contact & Sales Desk</span>
-                  <span className="text-sm font-semibold text-white group-hover:text-[#00A7E1] transition-colors">+92 (51) 890-TECH</span>
+                  <span className="text-sm font-semibold text-white group-hover:text-[#00A7E1] transition-colors">+92 329 1525284</span>
                 </div>
               </a>
 
@@ -136,8 +136,8 @@ export default function ContactSection() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">Global Operations</span>
-                  <span className="text-sm font-semibold text-white">Islamabad &bull; Global Distributed Teams</span>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">Office Location</span>
+                  <span className="text-sm font-semibold text-white">Rehmat Plaza, Sargodha</span>
                 </div>
               </div>
             </div>
