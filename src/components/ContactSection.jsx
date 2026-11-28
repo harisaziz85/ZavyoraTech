@@ -143,14 +143,6 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Response SLA Guarantee Badge */}
-          <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 flex items-center gap-3.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-            <div className="text-xs font-mono">
-              <span className="text-emerald-400 font-semibold block uppercase">Guaranteed SLA: &lt;24 Hour Response</span>
-              <span className="text-slate-400">Strict Non-Disclosure Agreement (NDA) on request</span>
-            </div>
-          </div>
         </motion.div>
 
         {/* RIGHT COLUMN: Interactive High-Tech Glassy Form */}

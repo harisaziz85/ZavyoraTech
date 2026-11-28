@@ -2,6 +2,7 @@ import React from 'react';
 import { Sparkles } from 'lucide-react';
 import AboutSection from '../components/AboutSection';
 import WorkflowSection from '../components/WorkflowSection';
+import TestimonialsSection from '../components/TestimonialsSection';
 import InteractiveDotText from '../components/InteractiveDotText';
 
 export default function AboutPage() {
@@ -40,6 +41,9 @@ export default function AboutPage() {
 
       {/* Engineering Delivery Rhythm */}
       <WorkflowSection />
+
+      {/* Client Testimonials */}
+      <TestimonialsSection />
     </div>
   );
 }

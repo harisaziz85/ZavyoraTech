@@ -6,6 +6,7 @@ import ProjectsSection from '../components/ProjectsSection';
 import TechStackSection from '../components/TechStackSection';
 import WorkflowSection from '../components/WorkflowSection';
 import FAQSection from '../components/FAQSection';
+import TestimonialsSection from '../components/TestimonialsSection';
 import ContactSection from '../components/ContactSection';
 import DotmarkBanner from '../components/DotmarkBanner';
 
@@ -18,6 +19,7 @@ export default function HomePage() {
       <ProjectsSection />
       <TechStackSection />
       <WorkflowSection />
+      <TestimonialsSection />
       <FAQSection />
       <ContactSection />
       <DotmarkBanner />
