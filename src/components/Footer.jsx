@@ -24,7 +24,8 @@ export default function Footer() {
     { name: 'Home', path: '/' },
     { name: 'About Zavyora', path: '/about' },
     { name: 'Services & Capabilities', path: '/services' },
-    { name: 'Featured Projects', path: '/projects' },
+    { name: 'Work & Products', path: '/projects' },
+    { name: 'Engineering Blogs', path: '/blogs' },
     { name: 'Frequently Asked', path: '/faqs' },
     { name: 'Contact Us', path: '/contact' },
   ];

@@ -11,7 +11,8 @@ export default function Navbar() {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
-    { name: 'Projects', path: '/projects' },
+    { name: 'Work & Products', path: '/projects' },
+    { name: 'Blogs', path: '/blogs' },
     { name: 'FAQs', path: '/faqs' },
     { name: 'Contact Us', path: '/contact' },
   ];

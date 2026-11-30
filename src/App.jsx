@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import ProjectsPage from './pages/ProjectsPage';
+import BlogsPage from './pages/BlogsPage';
 import FAQsPage from './pages/FAQsPage';
 import ContactPage from './pages/ContactPage';
 
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="about" element={<AboutPage />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="projects" element={<ProjectsPage />} />
+          <Route path="blogs" element={<BlogsPage />} />
           <Route path="faqs" element={<FAQsPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
