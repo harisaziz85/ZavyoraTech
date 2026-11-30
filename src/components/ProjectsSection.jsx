@@ -302,7 +302,7 @@ export default function ProjectsSection() {
                   to={`/projects/${activeProject.id}`}
                   className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full glassy-btn-primary text-white font-semibold text-xs sm:text-sm tracking-wide cursor-pointer hover:shadow-lg hover:shadow-[#00A7E1]/25 transition-all"
                 >
-                  <span className="relative z-10">View Project Deliverables</span>
+                  <span className="relative z-10">View Project Details</span>
                   <ArrowRight className="w-4 h-4 relative z-10" />
                 </Link>
               </motion.div>
