@@ -7,6 +7,7 @@ import TechStackSection from '../components/TechStackSection';
 import WorkflowSection from '../components/WorkflowSection';
 import FAQSection from '../components/FAQSection';
 import TestimonialsSection from '../components/TestimonialsSection';
+import SaaSProductsSection from '../components/SaaSProductsSection';
 import ContactSection from '../components/ContactSection';
 import DotmarkBanner from '../components/DotmarkBanner';
 
@@ -16,6 +17,7 @@ export default function HomePage() {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
+      <SaaSProductsSection />
       <ProjectsSection />
       <TechStackSection />
       <WorkflowSection />
