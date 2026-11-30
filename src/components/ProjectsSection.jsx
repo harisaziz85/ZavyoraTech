@@ -225,10 +225,10 @@ export default function ProjectsSection() {
       </motion.div>
 
       {/* Main Arc Gallery Container (Framer Arc Layout) */}
-      <div className="w-full max-w-7xl h-[640px] sm:h-[720px] rounded-[36px] glassy-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative shadow-2xl">
+      <div className="w-full max-w-7xl min-h-[580px] lg:h-[720px] rounded-[36px] glassy-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative shadow-2xl">
         
         {/* ==================== LEFT COLUMN: LARGE PREVIEW ==================== */}
-        <div className="lg:col-span-7 h-full relative overflow-hidden flex flex-col justify-between p-7 sm:p-12 border-b lg:border-b-0 lg:border-r border-slate-800/80 bg-slate-950">
+        <div className="lg:col-span-7 min-h-[460px] sm:min-h-[520px] lg:h-full relative overflow-hidden flex flex-col justify-between p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-slate-800/80 bg-slate-950">
           
           {/* Animated Background Preview Image */}
           <AnimatePresence mode="wait">
@@ -324,7 +324,7 @@ export default function ProjectsSection() {
           onMouseUp={handleMouseUp}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="lg:col-span-5 h-full relative overflow-hidden flex flex-col justify-center select-none cursor-grab active:cursor-grabbing bg-slate-950/60"
+          className="lg:col-span-5 min-h-[340px] sm:min-h-[400px] lg:h-full relative overflow-hidden flex flex-col justify-center select-none cursor-grab active:cursor-grabbing bg-slate-950/60"
         >
           {/* Subtle Arc Background Guide SVG Track */}
           <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-slate-800/80">
