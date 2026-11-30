@@ -5,6 +5,7 @@ import 'lenis/dist/lenis.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import MouseTrail from '../components/MouseTrail';
+import WelcomeAudio from '../components/WelcomeAudio';
 
 export default function RootLayout() {
   const { pathname } = useLocation();
@@ -72,6 +73,9 @@ export default function RootLayout() {
       <main className="flex-1 w-full pt-16">
         <Outlet />
       </main>
+
+      {/* First-time Visitor Welcome Voice Greeting */}
+      <WelcomeAudio />
 
       {/* Global Professional Footer */}
       <Footer />
