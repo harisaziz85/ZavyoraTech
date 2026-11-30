@@ -111,7 +111,7 @@ export default function TestimonialsSection() {
   return (
     <section 
       id="testimonials" 
-      className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-24 flex flex-col items-center justify-center overflow-hidden border-t border-slate-900/80"
+      className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-24 flex flex-col items-center justify-center overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

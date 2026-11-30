@@ -55,7 +55,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative z-10 w-full px-[2%] py-24 flex flex-col items-center justify-center overflow-hidden border-t border-slate-900/80">
+    <section id="contact" className="relative z-10 w-full px-[2%] py-24 flex flex-col items-center justify-center overflow-hidden">
       
       {/* Background Ambience Lighting */}
       <div className="absolute left-[15%] top-[25%] w-[600px] h-[600px] bg-[#00A7E1]/10 rounded-full blur-[180px] pointer-events-none" />

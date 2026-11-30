@@ -46,7 +46,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer id="site-footer" className="relative z-10 w-full bg-[#02050e] border-t border-slate-900/90 pt-20 pb-10 px-[2%] overflow-hidden">
+    <footer id="site-footer" className="relative z-10 w-full bg-[#02050e] pt-20 pb-10 px-[2%] overflow-hidden">
       
       {/* Background Subtle Ambients */}
       <div className="absolute left-[20%] top-[-100px] w-[500px] h-[300px] bg-[#00A7E1]/5 rounded-full blur-[160px] pointer-events-none" />

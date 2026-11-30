@@ -50,10 +50,10 @@ export default function RootLayout() {
   return (
     <div className="relative min-h-screen bg-[#030712] text-slate-100 flex flex-col justify-between overflow-x-hidden selection:bg-[#00A7E1] selection:text-black font-sans">
       
-      {/* Background Subtle Tech Grid & Ambient Glows */}
-      <div className="absolute inset-0 bg-grid-pattern pointer-events-none opacity-25" />
-      <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] bg-[#00A7E1]/10 rounded-full blur-[170px] pointer-events-none" />
-      <div className="absolute top-[40%] right-[10%] w-[550px] h-[550px] bg-blue-600/10 rounded-full blur-[180px] pointer-events-none" />
+      {/* Smooth Ambient Cyan & Indigo Glow Gradients (No Grid Lines) */}
+      <div className="absolute top-[-5%] left-[15%] w-[700px] h-[700px] bg-gradient-to-br from-[#00A7E1]/12 to-cyan-500/0 rounded-full blur-[200px] pointer-events-none" />
+      <div className="absolute top-[35%] right-[5%] w-[650px] h-[650px] bg-gradient-to-bl from-blue-600/10 to-indigo-800/0 rounded-full blur-[220px] pointer-events-none" />
+      <div className="absolute top-[70%] left-[10%] w-[600px] h-[600px] bg-gradient-to-tr from-[#00A7E1]/8 to-transparent rounded-full blur-[210px] pointer-events-none" />
 
       {/* Global Framer Mouse Trail Cursor */}
       <MouseTrail 

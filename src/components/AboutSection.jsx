@@ -13,7 +13,7 @@ export default function AboutSection() {
 
 
   return (
-    <section id="about" className="relative z-10 w-full px-[2%] py-24 flex flex-col items-center overflow-hidden border-t border-slate-900/80">
+    <section id="about" className="relative z-10 w-full px-[2%] py-24 flex flex-col items-center overflow-hidden">
       
       {/* Background ambient lighting */}
       <div className="absolute left-[-5%] top-[30%] w-[500px] h-[500px] bg-[#00A7E1]/10 rounded-full blur-[170px] pointer-events-none" />

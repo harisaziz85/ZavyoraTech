@@ -714,7 +714,7 @@ export default function TechStackSection() {
   const DisplayIcon = displayTech ? displayTech.icon : Cpu;
 
   return (
-    <section id="technologies" className="relative z-10 w-full px-[2%] py-24 flex flex-col items-center justify-center overflow-hidden border-t border-slate-900/80">
+    <section id="technologies" className="relative z-10 w-full px-[2%] py-24 flex flex-col items-center justify-center overflow-hidden">
       
       {/* Background Ambience Glow */}
       <div className="absolute left-[10%] top-[20%] w-[550px] h-[550px] bg-[#00A7E1]/10 rounded-full blur-[170px] pointer-events-none" />

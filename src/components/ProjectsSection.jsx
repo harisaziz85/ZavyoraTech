@@ -196,7 +196,7 @@ export default function ProjectsSection() {
   const visibleSlots = [-2, -1, 0, 1, 2];
 
   return (
-    <section ref={sectionRef} id="projects" className="relative z-10 w-full px-[2%] py-24 flex flex-col items-center overflow-hidden border-t border-slate-900/80 bg-[#02050e]">
+    <section ref={sectionRef} id="projects" className="relative z-10 w-full px-[2%] py-24 flex flex-col items-center overflow-hidden bg-[#02050e]">
       
       {/* Background Ambience */}
       <div className="absolute right-[5%] top-[10%] w-[600px] h-[500px] bg-[#00A7E1]/5 rounded-full blur-[180px] pointer-events-none" />

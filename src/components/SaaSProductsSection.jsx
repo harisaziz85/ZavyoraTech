@@ -99,7 +99,7 @@ export default function SaaSProductsSection() {
   const active = products[selectedProduct];
 
   return (
-    <section id="saas-products" className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-28 flex flex-col items-center bg-[#02050e] border-t border-slate-900/90 overflow-hidden">
+    <section id="saas-products" className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-28 flex flex-col items-center bg-[#02050e] overflow-hidden">
       
       {/* Background Ambient Lighting */}
       <div className="absolute left-[5%] top-[20%] w-[550px] h-[550px] bg-[#00A7E1]/10 rounded-full blur-[190px] pointer-events-none" />
