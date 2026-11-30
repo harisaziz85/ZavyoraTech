@@ -25,7 +25,7 @@ export default function Navbar() {
     >
       <div className="w-full flex items-center justify-between">
         <Link to="/" className="flex items-center">
-          <Logo className="h-9 sm:h-11" />
+          <Logo className="h-7 sm:h-8" />
         </Link>
 
         {/* CENTER: Floating Frosted Pill Menu */}

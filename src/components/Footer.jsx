@@ -93,7 +93,7 @@ export default function Footer() {
         {/* Column 1: Brand Info & Socials (Span 4) */}
         <div className="lg:col-span-4 flex flex-col">
           <div className="mb-5">
-            <Logo className="h-10" />
+            <Logo className="h-8" />
           </div>
           
           <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed mb-6 max-w-sm">
