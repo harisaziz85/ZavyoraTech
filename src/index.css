@@ -181,27 +181,175 @@ body {
   transform: translateY(1px) scale(0.98);
 }
 
-/* Framer-grade Glass Card Surface */
+/* ==================== FRAMER LIQUID GLASS COMPONENT SYSTEM ==================== */
+/* Exact recreation of Framer Liquid Glass (https://framer.com/m/Liquid-Glass-Footer-PpecQS.js)
+ * High refractive index, multi-angle specular rim, inner light dispersion, and smooth liquid-like depth */
+
+/* Framer-grade Liquid Glass Card Surface */
 .glassy-card {
   position: relative;
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.65) 0%, rgba(3, 7, 18, 0.75) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.07) 0%, 
+    rgba(255, 255, 255, 0.02) 25%, 
+    rgba(10, 15, 29, 0.65) 50%, 
+    rgba(3, 7, 18, 0.85) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 
-    0 10px 30px -5px rgba(0, 0, 0, 0.6),
-    0 20px 40px -10px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    0.3px 4.4px 2.2px 0px rgba(0, 0, 0, 0.04),
+    0.5px 7.2px 3.6px 0px rgba(0, 0, 0, 0.06),
+    0.8px 11.7px 5.9px 0px rgba(0, 0, 0, 0.08),
+    1.3px 19.2px 9.6px 0px rgba(0, 0, 0, 0.12),
+    2.2px 33px 16.5px 0px rgba(0, 0, 0, 0.18),
+    4px 60px 30px 0px rgba(0, 0, 0, 0.45),
+    inset 0px 1px 1.5px 0px rgba(255, 255, 255, 0.5),
+    inset 0px -1px 2px 0px rgba(0, 0, 0, 0.4),
+    inset 0px 0px 18px 0px rgba(0, 167, 225, 0.06);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Liquid Light Refraction Bevel */
+.glassy-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg, 
+    rgba(255, 255, 255, 0.35) 0%, 
+    rgba(255, 255, 255, 0.05) 30%, 
+    transparent 60%, 
+    rgba(0, 167, 225, 0.25) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .glassy-card:hover {
-  border-color: rgba(0, 167, 225, 0.4);
+  border-color: rgba(0, 229, 255, 0.45);
   box-shadow: 
-    0 15px 35px -5px rgba(0, 0, 0, 0.7),
-    0 25px 50px -10px rgba(0, 167, 225, 0.2),
-    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.35),
-    inset 0 0 20px 0 rgba(0, 167, 225, 0.08);
+    0 15px 35px -5px rgba(0, 0, 0, 0.75),
+    0 25px 60px -10px rgba(0, 167, 225, 0.35),
+    inset 0px 1.5px 2px 0px rgba(255, 255, 255, 0.8),
+    inset 0px -1.5px 3px 0px rgba(0, 0, 0, 0.3),
+    inset 0px 0px 30px 0px rgba(0, 229, 255, 0.12);
+  transform: translateY(-2px);
 }
+
+/* Primary Liquid Blue Glass Button */
+.glassy-btn-primary {
+  position: relative;
+  background: linear-gradient(
+    135deg, 
+    rgba(0, 167, 225, 0.95) 0%, 
+    rgba(0, 140, 200, 0.85) 50%, 
+    rgba(2, 80, 150, 0.95) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 
+    0 2px 4px 0 rgba(0, 0, 0, 0.25),
+    0 10px 24px -2px rgba(0, 167, 225, 0.45),
+    0 20px 40px -5px rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px 0 rgba(0, 0, 0, 0.3),
+    inset 0 0 16px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.glassy-btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glassy-btn-primary:hover {
+  background: linear-gradient(
+    135deg, 
+    rgba(0, 195, 255, 1) 0%, 
+    rgba(0, 160, 230, 0.95) 50%, 
+    rgba(0, 110, 200, 1) 100%
+  );
+  box-shadow: 
+    0 4px 8px 0 rgba(0, 0, 0, 0.2),
+    0 14px 32px -2px rgba(0, 229, 255, 0.6),
+    0 25px 50px -5px rgba(0, 0, 0, 0.5),
+    inset 0 2px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px 0 rgba(0, 0, 0, 0.2),
+    inset 0 0 20px 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.glassy-btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Secondary Liquid Frosted Glass Button */
+.glassy-btn-secondary {
+  position: relative;
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.12) 0%, 
+    rgba(255, 255, 255, 0.04) 50%, 
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 4px 12px 0 rgba(0, 0, 0, 0.3),
+    0 12px 28px -4px rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.3),
+    inset 0 0 12px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.glassy-btn-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glassy-btn-secondary:hover {
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.18) 0%, 
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 
+    0 6px 18px 0 rgba(0, 0, 0, 0.35),
+    0 16px 36px -4px rgba(0, 167, 225, 0.35),
+    inset 0 2px 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 16px 0 rgba(0, 229, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.glassy-btn-secondary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
 
