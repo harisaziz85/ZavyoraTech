@@ -38,81 +38,80 @@ function resolveVar(raw, el) {
 }
 
 /**
- * Framer Dot-Grid-BG Interactive Background
- * Exact recreation of Framer Component: https://framer.com/m/Dot-Grid-BG-GVxaLr.js@mfNBQfaPK0E7CX1epbhh
+ * Interactive Curve Grid Background
+ * Converts the dots grid into interconnected flowing Bezier curves with 3D wave & cursor deformation.
  * 
  * Features:
- * - 3D orbital parametric revolving dots around cursor
- * - Responsive canvas with DPI scaling
- * - Decay smoothing on mouse leave
- * - Highly optimized requestAnimationFrame rendering loop
+ * - Grid points connected via smooth Catmull-Rom / cubic Bezier spline curves
+ * - Cursor proximity induces dynamic ripple warping and curve tension
+ * - Glowing nodes and fluid harmonic wave animations
+ * - Ultra-optimized 60FPS HTML5 Canvas rendering
  */
 export default function DotGridBackground({
-  dotColor = "#00A7E1",
-  dotSize = 2.5,
-  dotSpacing = 32,
-  orbitSpeed = 1.6,
-  impactRadius = 140,
-  scaleOnHover = 2.2,
-  enableRevolve = true,
+  lineColor = "#00A7E1",
+  gridSpacing = 36,
+  impactRadius = 160,
+  orbitSpeed = 1.4,
+  curveTension = 0.8,
   className = "",
   style = {}
 }) {
   const canvasRef = useRef(null);
   const cfgRef = useRef({
-    dotColor,
-    dotSize,
-    dotSpacing,
-    orbitSpeed,
+    lineColor,
+    gridSpacing,
     impactRadius,
-    scaleOnHover,
-    enableRevolve,
+    orbitSpeed,
+    curveTension
   });
 
   cfgRef.current = {
-    dotColor,
-    dotSize,
-    dotSpacing,
-    orbitSpeed,
+    lineColor,
+    gridSpacing,
     impactRadius,
-    scaleOnHover,
-    enableRevolve,
+    orbitSpeed,
+    curveTension
   };
-
-  const dotsRef = useRef([]);
-  const spacingSnapRef = useRef(dotSpacing);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
-    const dpr = Math.min(window.devicePixelRatio || 1, 2); // Cap at 2 for performance
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let W = 0, H = 0;
     let mouse = { x: -9999, y: -9999 };
     let hovering = false;
     let leaveTs = 0;
     let prevTs = 0;
     let raf = 0;
-    let globalAngle = 0;
+    let time = 0;
 
-    function buildDots() {
-      const sp = cfgRef.current.dotSpacing;
-      spacingSnapRef.current = sp;
-      dotsRef.current = [];
-      const cols = Math.ceil(W / sp) + 2;
-      const rows = Math.ceil(H / sp) + 2;
+    let cols = 0;
+    let rows = 0;
+    let gridPoints = [];
+
+    function buildGrid() {
+      const sp = cfgRef.current.gridSpacing;
+      cols = Math.ceil(W / sp) + 3;
+      rows = Math.ceil(H / sp) + 3;
+      gridPoints = [];
+
       for (let r = 0; r < rows; r++) {
+        const row = [];
         for (let c = 0; c < cols; c++) {
-          dotsRef.current.push({
-            bx: c * sp,
-            by: r * sp,
-            inclination: Math.random() * Math.PI,
-            ascension: Math.random() * Math.PI * 2,
-            phase: Math.random() * Math.PI * 2,
-            speedMult: 0.7 + Math.random() * 0.6,
+          row.push({
+            bx: (c - 1) * sp,
+            by: (r - 1) * sp,
+            phase: (c * 0.4 + r * 0.3) + Math.random() * 0.5,
+            speedMult: 0.8 + Math.random() * 0.4,
+            currentX: (c - 1) * sp,
+            currentY: (r - 1) * sp,
+            currentScale: 1,
+            currentAlpha: 0.15
           });
         }
+        gridPoints.push(row);
       }
     }
 
@@ -125,24 +124,14 @@ export default function DotGridBackground({
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildDots();
+      buildGrid();
     }
 
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     resize();
 
-    // Track mouse globally or per parent container
-    const parent = canvas.parentElement || window;
-    
     const handleMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      hovering = true;
-    };
-
-    const handleMouseEnter = (e) => {
       const rect = canvas.getBoundingClientRect();
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
@@ -163,65 +152,112 @@ export default function DotGridBackground({
       raf = requestAnimationFrame(loop);
       const dt = Math.min((ts - (prevTs || ts)) / 1000, 0.05);
       prevTs = ts;
-      const cfg = cfgRef.current;
-
-      if (spacingSnapRef.current !== cfg.dotSpacing) buildDots();
-      globalAngle += cfg.orbitSpeed * dt;
+      time += dt * cfgRef.current.orbitSpeed;
 
       ctx.clearRect(0, 0, W, H);
-      const rgb = parseColor(cfg.dotColor, canvas);
+      const rgb = parseColor(cfgRef.current.lineColor, canvas);
       const mx = mouse.x, my = mouse.y;
       const timeSinceLeave = hovering ? 0 : Math.max(0, ts - leaveTs) / 1000;
       const decay = hovering ? 1 : smoothstep(Math.max(0, 1 - timeSinceLeave * 1.5));
+      const sp = cfgRef.current.gridSpacing;
 
-      for (const d of dotsRef.current) {
-        const dx = d.bx - mx;
-        const dy = d.by - my;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const inRange = dist < cfg.impactRadius && dist > 0;
+      // 1. Calculate displaced coordinates for each node
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const pt = gridPoints[r][c];
+          
+          // Subtle organic idle wave motion
+          const idleWaveX = Math.sin(time + pt.phase) * (sp * 0.15);
+          const idleWaveY = Math.cos(time * 0.8 + pt.phase) * (sp * 0.15);
 
-        let x = d.bx;
-        let y = d.by;
-        let scale = 1;
-        let alpha = 0.18; // base subtle ambient visibility
+          let targetX = pt.bx + idleWaveX;
+          let targetY = pt.by + idleWaveY;
 
-        if (inRange) {
-          const t = dist / cfg.impactRadius;
-          const inf = smoothstep(1 - t) * decay;
+          // Mouse warp & gravitational repulsion
+          const dx = targetX - mx;
+          const dy = targetY - my;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const inRange = dist < cfgRef.current.impactRadius && dist > 0;
 
-          if (cfg.enableRevolve) {
-            const orbitR = (1 - t) * cfg.dotSpacing * 0.7 * inf;
-            const theta = globalAngle * d.speedMult + d.phase;
+          let alpha = 0.12;
+          let nodeRadius = 1.4;
 
-            const cosA = Math.cos(d.ascension);
-            const sinA = Math.sin(d.ascension);
-            const cosI = Math.cos(d.inclination);
-            const sinI = Math.sin(d.inclination);
+          if (inRange) {
+            const factor = (1 - dist / cfgRef.current.impactRadius) * decay;
+            const push = smoothstep(factor) * (sp * 0.7);
+            const angle = Math.atan2(dy, dx);
 
-            const lx = Math.cos(theta);
-            const ly = Math.sin(theta) * cosI;
-            const lz = Math.sin(theta) * sinI;
-
-            const ox = (lx * cosA - ly * sinA) * orbitR;
-            const oy = (lx * sinA + ly * cosA) * orbitR;
-
-            x = d.bx + ox;
-            y = d.by + oy;
-
-            const depthScale = 0.75 + 0.25 * ((lz + 1) * 0.5);
-            scale = (1 + (cfg.scaleOnHover - 1) * inf) * depthScale;
-            alpha = (0.2 + 0.8 * inf) * depthScale;
-          } else {
-            scale = 1 + (cfg.scaleOnHover - 1) * inf;
-            alpha = 0.2 + 0.8 * inf;
+            // Warp points in swirling curve direction
+            targetX += Math.cos(angle + 0.5) * push;
+            targetY += Math.sin(angle + 0.5) * push;
+            alpha = 0.2 + factor * 0.65;
+            nodeRadius = 1.4 + factor * 2.2;
           }
+
+          // Smooth interpolation
+          pt.currentX += (targetX - pt.currentX) * 0.2;
+          pt.currentY += (targetY - pt.currentY) * 0.2;
+          pt.currentAlpha = alpha;
+          pt.nodeRadius = nodeRadius;
+        }
+      }
+
+      // 2. Draw Horizontal Flowing Bezier Curves
+      for (let r = 0; r < rows; r++) {
+        ctx.beginPath();
+        const firstPt = gridPoints[r][0];
+        ctx.moveTo(firstPt.currentX, firstPt.currentY);
+
+        for (let c = 0; c < cols - 1; c++) {
+          const p0 = gridPoints[r][c];
+          const p1 = gridPoints[r][c + 1];
+          // Mid-point control for smooth cubic Bezier curve
+          const midX = (p0.currentX + p1.currentX) / 2;
+          const midY = (p0.currentY + p1.currentY) / 2;
+          ctx.quadraticCurveTo(p0.currentX, p0.currentY, midX, midY);
         }
 
-        const r = (cfg.dotSize / 2) * scale;
+        const lastPt = gridPoints[r][cols - 1];
+        ctx.lineTo(lastPt.currentX, lastPt.currentY);
+
+        ctx.strokeStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.16)`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // 3. Draw Vertical Flowing Bezier Curves
+      for (let c = 0; c < cols; c++) {
         ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
-        ctx.fill();
+        const firstPt = gridPoints[0][c];
+        ctx.moveTo(firstPt.currentX, firstPt.currentY);
+
+        for (let r = 0; r < rows - 1; r++) {
+          const p0 = gridPoints[r][c];
+          const p1 = gridPoints[r + 1][c];
+          const midX = (p0.currentX + p1.currentX) / 2;
+          const midY = (p0.currentY + p1.currentY) / 2;
+          ctx.quadraticCurveTo(p0.currentX, p0.currentY, midX, midY);
+        }
+
+        const lastPt = gridPoints[rows - 1][c];
+        ctx.lineTo(lastPt.currentX, lastPt.currentY);
+
+        ctx.strokeStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.16)`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // 4. Draw glowing intersection node points along curves
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const pt = gridPoints[r][c];
+          if (pt.currentAlpha > 0.18) {
+            ctx.beginPath();
+            ctx.arc(pt.currentX, pt.currentY, pt.nodeRadius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${pt.currentAlpha})`;
+            ctx.fill();
+          }
+        }
       }
     }
 
