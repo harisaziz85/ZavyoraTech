@@ -5,6 +5,7 @@ import 'lenis/dist/lenis.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import MouseTrail from '../components/MouseTrail';
+import DotGridBackground from '../components/DotGridBackground';
 
 export default function RootLayout() {
   const { pathname } = useLocation();
@@ -50,8 +51,21 @@ export default function RootLayout() {
   return (
     <div className="relative min-h-screen bg-[#030712] text-slate-100 flex flex-col justify-between overflow-x-hidden selection:bg-[#00A7E1] selection:text-black font-sans">
       
+      {/* Framer Dot-Grid-BG Interactive 3D Orbital Revolving Dots (framer.com/m/Dot-Grid-BG-GVxaLr.js) */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <DotGridBackground 
+          dotColor="#00A7E1" 
+          dotSize={2.4} 
+          dotSpacing={32} 
+          orbitSpeed={1.5} 
+          impactRadius={130} 
+          scaleOnHover={2.0} 
+          enableRevolve={true} 
+        />
+      </div>
+
       {/* Background Subtle Tech Grid & Ambient Glows */}
-      <div className="absolute inset-0 bg-grid-pattern pointer-events-none opacity-25" />
+      <div className="absolute inset-0 bg-grid-pattern pointer-events-none opacity-20" />
       <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] bg-[#00A7E1]/10 rounded-full blur-[170px] pointer-events-none" />
       <div className="absolute top-[40%] right-[10%] w-[550px] h-[550px] bg-blue-600/10 rounded-full blur-[180px] pointer-events-none" />
 
