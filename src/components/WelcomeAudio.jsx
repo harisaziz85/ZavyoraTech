@@ -19,80 +19,87 @@ export default function WelcomeAudio() {
       return;
     }
 
-    // Try HTML5 Audio element first
     if (!audioRef.current) {
       audioRef.current = new Audio('/assets/welcome.mp3');
-      audioRef.current.volume = 0.85;
+      audioRef.current.volume = 0.9;
     }
 
     const audio = audioRef.current;
-    
-    audio.play()
-      .then(() => {
-        sessionStorage.setItem('zavyora_welcome_played', 'true');
-        setHasPlayed(true);
-        setIsPlaying(true);
-        setShowNotification(true);
 
-        audio.onended = () => {
-          setIsPlaying(false);
-          setTimeout(() => setShowNotification(false), 2500);
-        };
-      })
-      .catch((err) => {
-        // Autoplay policy prevented immediate playback
-        console.log('Autoplay deferred pending user interaction:', err);
+    // Try playing immediately
+    const promise = audio.play();
 
-        // Try SpeechSynthesis fallback or wait for first user interaction
-        const triggerOnFirstInteraction = () => {
-          if (sessionStorage.getItem('zavyora_welcome_played')) return;
+    if (promise !== undefined) {
+      promise
+        .then(() => {
+          sessionStorage.setItem('zavyora_welcome_played', 'true');
+          setHasPlayed(true);
+          setIsPlaying(true);
+          setShowNotification(true);
 
-          audio.play()
-            .then(() => {
-              sessionStorage.setItem('zavyora_welcome_played', 'true');
-              setHasPlayed(true);
-              setIsPlaying(true);
-              setShowNotification(true);
-              audio.onended = () => {
-                setIsPlaying(false);
-                setTimeout(() => setShowNotification(false), 2500);
-              };
-            })
-            .catch(() => {
-              // Speech synthesis fallback
-              if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance('Welcome to Zavyora Tech');
-                utterance.rate = 0.95;
-                utterance.pitch = 1.05;
-                window.speechSynthesis.speak(utterance);
+          audio.onended = () => {
+            setIsPlaying(false);
+            setTimeout(() => setShowNotification(false), 2500);
+          };
+        })
+        .catch((error) => {
+          console.warn('Browser requires interaction for audio:', error);
+
+          // Listen to ANY pointer move, scroll, click, touch, or key anywhere on the window
+          const unlockAndPlay = () => {
+            if (sessionStorage.getItem('zavyora_welcome_played')) return;
+
+            audio.play()
+              .then(() => {
                 sessionStorage.setItem('zavyora_welcome_played', 'true');
                 setHasPlayed(true);
-              }
-            });
+                setIsPlaying(true);
+                setShowNotification(true);
+                audio.onended = () => {
+                  setIsPlaying(false);
+                  setTimeout(() => setShowNotification(false), 2500);
+                };
+              })
+              .catch(() => {
+                // Speech synthesis backup
+                if ('speechSynthesis' in window) {
+                  const utterance = new SpeechSynthesisUtterance('Welcome to Zavyora Tech');
+                  window.speechSynthesis.speak(utterance);
+                  sessionStorage.setItem('zavyora_welcome_played', 'true');
+                  setHasPlayed(true);
+                }
+              });
 
-          window.removeEventListener('click', triggerOnFirstInteraction);
-          window.removeEventListener('keydown', triggerOnFirstInteraction);
-          window.removeEventListener('touchstart', triggerOnFirstInteraction);
-        };
+            cleanupListeners();
+          };
 
-        window.addEventListener('click', triggerOnFirstInteraction, { once: true });
-        window.addEventListener('keydown', triggerOnFirstInteraction, { once: true });
-        window.addEventListener('touchstart', triggerOnFirstInteraction, { once: true });
-      });
+          const cleanupListeners = () => {
+            window.removeEventListener('pointerdown', unlockAndPlay);
+            window.removeEventListener('click', unlockAndPlay);
+            window.removeEventListener('touchstart', unlockAndPlay);
+            window.removeEventListener('scroll', unlockAndPlay);
+            window.removeEventListener('keydown', unlockAndPlay);
+          };
+
+          window.addEventListener('pointerdown', unlockAndPlay, { once: true, passive: true });
+          window.addEventListener('click', unlockAndPlay, { once: true, passive: true });
+          window.addEventListener('touchstart', unlockAndPlay, { once: true, passive: true });
+          window.addEventListener('scroll', unlockAndPlay, { once: true, passive: true });
+          window.addEventListener('keydown', unlockAndPlay, { once: true, passive: true });
+        });
+    }
   };
 
   useEffect(() => {
-    // Only run on client-side
     const alreadyPlayed = sessionStorage.getItem('zavyora_welcome_played');
     if (alreadyPlayed) {
       setHasPlayed(true);
       return;
     }
 
-    // Small delay to let page mount and initial assets settle
-    const timer = setTimeout(() => {
-      playWelcomeVoice();
-    }, 700);
+    // Attempt playback immediately and again after slight delay for DOM readiness
+    playWelcomeVoice();
+    const timer = setTimeout(playWelcomeVoice, 400);
 
     return () => clearTimeout(timer);
   }, []);

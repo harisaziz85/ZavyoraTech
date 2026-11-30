@@ -709,8 +709,13 @@ export default function TechStackSection() {
     );
   }, [activeTab]);
 
-  // Displayed item is hovered item, or clicked/selected item
-  const displayTech = hoveredTech || selectedTech || activeTechs[0] || fullCatalog[0];
+  // Displayed item is hovered item, or clicked/selected item, or first item in active category
+  const displayTech = useMemo(() => {
+    if (hoveredTech) return hoveredTech;
+    if (selectedTech && selectedTech.category === activeTab) return selectedTech;
+    return activeTechs[0] || fullCatalog[0];
+  }, [hoveredTech, selectedTech, activeTab, activeTechs]);
+
   const DisplayIcon = displayTech ? displayTech.icon : Cpu;
 
   return (
@@ -797,10 +802,11 @@ export default function TechStackSection() {
             <div
               ref={gridRef}
               key={activeTab}
+              onMouseLeave={() => setHoveredTech(null)}
               className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 my-2"
             >
               {activeTechs.map((item) => {
-                const isSelected = selectedTech?.id === item.id;
+                const isSelected = (selectedTech?.id === item.id) || (!hoveredTech && displayTech.id === item.id);
                 const isHovered = hoveredTech?.id === item.id;
                 const IconComp = item.icon;
 
@@ -813,13 +819,11 @@ export default function TechStackSection() {
                       setHoveredTech(null);
                     }}
                     onMouseEnter={() => setHoveredTech(item)}
-                    onMouseLeave={() => setHoveredTech(null)}
+                    onFocus={() => setHoveredTech(item)}
                     aria-label={`Select ${item.name}`}
-                    className={`stagger-cell group relative flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-2xl transition-all duration-200 outline-none cursor-pointer overflow-hidden text-center aspect-square ${
-                      isSelected
-                        ? 'bg-[#00A7E1]/20 border-2 border-[#00A7E1] shadow-[0_0_25px_rgba(0,167,225,0.4)] scale-105 z-10'
-                        : isHovered
-                        ? 'bg-slate-900 border border-[#00A7E1]/70 shadow-[0_0_18px_rgba(0,167,225,0.25)] scale-105 z-10'
+                    className={`stagger-cell group relative flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-2xl transition-all duration-150 outline-none cursor-pointer overflow-hidden text-center aspect-square ${
+                      isSelected || isHovered
+                        ? 'bg-[#00A7E1]/20 border-2 border-[#00A7E1] shadow-[0_0_22px_rgba(0,167,225,0.4)] scale-105 z-10'
                         : 'bg-slate-900/50 border border-slate-800/70 hover:border-slate-700 hover:bg-slate-800/60'
                     }`}
                   >
@@ -868,13 +872,13 @@ export default function TechStackSection() {
             style={{ backgroundColor: displayTech.color }}
           />
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={displayTech.id}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
               className="relative z-10 flex flex-col"
             >
               {/* Header: Brand Icon, Name, Category Pill */}

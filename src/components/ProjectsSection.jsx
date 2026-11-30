@@ -216,7 +216,7 @@ export default function ProjectsSection() {
         </div>
 
         <h2 className="font-varino text-[24px] sm:text-[36px] lg:text-[48px] alright-title-gradient uppercase tracking-wide mb-4">
-          CMS PROJECT GALLERY
+          OUR FEATURED PROJECTS
         </h2>
         <p className="text-sm sm:text-base text-slate-300 font-light max-w-2xl leading-relaxed">
           Explore our portfolio of high-concurrency cloud infrastructures, agentic AI engines, fintech apps, and enterprise SaaS platforms.
