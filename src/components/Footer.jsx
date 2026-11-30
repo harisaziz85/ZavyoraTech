@@ -179,20 +179,20 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Column 4: Newsletter & System Status (Span 3) */}
+        {/* Column 4: Newsletter Subscription (Span 3) */}
         <div className="lg:col-span-3 flex flex-col">
           <h4 className="font-varino text-sm tracking-[0.2em] uppercase text-white font-bold mb-6 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#00A7E1]" />
-            TECH RADAR
+            NEWSLETTER
           </h4>
           <p className="text-sm text-slate-300 font-light mb-4 leading-relaxed">
-            Subscribe to our quarterly tech insights on AI breakthroughs, cloud patterns, and software architecture.
+            Subscribe to our newsletter for insights on AI, cloud architecture, and modern software engineering.
           </p>
 
           {subscribed ? (
             <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-mono flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Subscribed to tech radar!</span>
+              <span>Thank you for subscribing!</span>
             </div>
           ) : (
             <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2.5">
@@ -201,29 +201,20 @@ export default function Footer() {
                   type="email"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="your.work@company.com"
+                  placeholder="your.email@company.com"
                   required
                   className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#00A7E1] transition-all"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-medium text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00A7E1] to-[#00E5FF] hover:opacity-95 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#00A7E1]/20"
               >
-                <Send className="w-4 h-4 text-[#00A7E1]" />
-                <span>Join Radar</span>
+                <Send className="w-4 h-4" />
+                <span>Subscribe</span>
               </button>
             </form>
           )}
-
-          {/* Live System Uptime Indicator */}
-          <div className="mt-6 p-3.5 rounded-2xl bg-slate-950 border border-slate-800/80 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs font-mono text-slate-200">SYSTEMS OPERATIONAL</span>
-            </div>
-            <span className="text-xs font-mono text-emerald-400 font-bold">99.99%</span>
-          </div>
         </div>
 
       </div>

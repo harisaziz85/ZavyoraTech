@@ -74,9 +74,9 @@ export default function LoadingScreen() {
 
             {/* Progress Percentage & Status */}
             <div className="flex items-center justify-between w-64 sm:w-80 text-[11px] font-mono text-slate-400">
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center gap-1.5 text-slate-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-ping" />
-                INITIALIZING CORE MESH
+                Loading Zavyora Tech...
               </span>
               <span className="text-[#00E5FF] font-bold">{progress}%</span>
             </div>
