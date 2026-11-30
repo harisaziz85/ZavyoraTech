@@ -2,10 +2,24 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import DotGridBackground from './DotGridBackground';
 
 export default function HeroSection() {
   return (
-    <section className="relative z-10 w-full min-h-[calc(100vh-80px)] pt-28 pb-16 px-[2%] flex flex-col items-center justify-center text-center">
+    <section className="relative z-10 w-full min-h-[calc(100vh-80px)] pt-28 pb-16 px-[2%] flex flex-col items-center justify-center text-center overflow-hidden">
+      
+      {/* Framer Dot-Grid-BG Interactive 3D Orbital Revolving Dots (Specifically for Hero Section) */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        <DotGridBackground 
+          dotColor="#00A7E1" 
+          dotSize={2.4} 
+          dotSpacing={32} 
+          orbitSpeed={1.6} 
+          impactRadius={140} 
+          scaleOnHover={2.2} 
+          enableRevolve={true} 
+        />
+      </div>
       {/* "WELCOME TO" in Varino font */}
       <motion.h2
         initial={{ opacity: 0, y: 15 }}
