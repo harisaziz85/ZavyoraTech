@@ -1,26 +1,24 @@
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Navigation, Compass, ExternalLink, Globe } from 'lucide-react';
+import { MapPin, Navigation, Compass, ExternalLink, ZoomIn, ZoomOut, RotateCcw, Crosshair } from 'lucide-react';
 
 /**
- * MilitaryMap Component (Exact recreation of Framer MapEmbedByZ:
- * https://framer.com/m/MapEmbedByZ-0yY7EF.js@MS0XRBTJ1lNnnGlPMoMA)
- * 
- * Includes:
- * 1. World Geodata Natural Earth 110m TopoJSON vector decoder with Mercator projection.
- * 2. Graticules, radar scanning lines, and cybernetic tactical HUD.
- * 3. Exact Pin Marker for Zavyora Tech HQ: Rehmat Plaza, University Road, Sargodha, Pakistan.
- * 4. Interactive Google Maps street-view embed tab toggle option.
+ * Tactical Map Component (Framer MapEmbedByZ style)
+ * Focused and zoomed directly on Sargodha, Punjab, Pakistan:
+ * - Specific focus on Rehman Plaza, University Road, Sargodha
+ * - Interactive Zoom In / Zoom Out / Reset controls
+ * - Glowing radar pulse ping and HUD telemetry
+ * - Interactive hover card showing Rehman Plaza, University Road, Sargodha
+ * - Single tactical cybernetic vector design (no distracting tab toggle)
  */
 
-// ISO numeric to Alpha-3 & Names
-const CD = {
-  "004":["AFG","Afghanistan"],"008":["ALB","Albania"],"012":["DZA","Algeria"],"024":["AGO","Angola"],"032":["ARG","Argentina"],
-  "036":["AUS","Australia"],"040":["AUT","Austria"],"031":["AZE","Azerbaijan"],"050":["BGD","Bangladesh"],"056":["BEL","Belgium"],
-  "124":["CAN","Canada"],"156":["CHN","China"],"250":["FRA","France"],"276":["DEU","Germany"],"356":["IND","India"],
-  "364":["IRN","Iran"],"380":["ITA","Italy"],"392":["JPN","Japan"],"586":["PAK","Pakistan"],"643":["RUS","Russia"],
-  "682":["SAU","Saudi Arabia"],"784":["ARE","UAE"],"826":["GBR","United Kingdom"],"840":["USA","United States"],
-  "792":["TUR","Turkey"]
+// Sargodha Coordinates
+const SARGODHA_COORDS = {
+  lat: 32.0836,
+  lng: 72.6711,
+  name: "Rehman Plaza",
+  location: "Rehman Plaza, University Road, Sargodha",
+  details: "Principal Engineering & Architecture HQ"
 };
 
 const D2R = Math.PI / 180;
@@ -36,14 +34,6 @@ function merc(lng, lat, s, ox, oy) {
     s * lng * D2R + ox,
     -s * Math.log(Math.tan(Math.PI / 4 + p / 2)) + oy
   ];
-}
-
-function getProj(w, h) {
-  const s = w / (2 * Math.PI);
-  const ox = w / 2;
-  const yN = -s * Math.log(Math.tan(Math.PI / 4 + 72 * D2R / 2));
-  const yS = -s * Math.log(Math.tan(Math.PI / 4 + -56 * D2R / 2));
-  return [s, ox, h / 2 - (yN + yS) / 2];
 }
 
 function decArcs(t) {
@@ -84,7 +74,7 @@ function extractFeatures(t) {
 function ringToPath(ring, s, ox, oy, W) {
   if (ring.length < 3) return "";
   const pts = ring.map(c => merc(c[0], c[1], s, ox, oy));
-  const thr = W / 3;
+  const thr = W / 2;
   const segs = [];
   let cur = [pts[0]];
   for (let i = 1; i < pts.length; i++) {
@@ -110,19 +100,23 @@ function buildPath(type, coords, s, ox, oy, W) {
 
 function buildGraticule(s, ox, oy, w, h) {
   const parts = [];
-  for (let lat = -60; lat <= 60; lat += 30) {
+  for (let lat = 20; lat <= 45; lat += 5) {
     const segs = [];
-    for (let lng = -180; lng <= 180; lng += 3) {
+    for (let lng = 55; lng <= 90; lng += 1) {
       const [x, y] = merc(lng, lat, s, ox, oy);
-      if (x >= 0 && x <= w && y >= 0 && y <= h) segs.push((segs.length === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1));
+      if (x >= -50 && x <= w + 50 && y >= -50 && y <= h + 50) {
+        segs.push((segs.length === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1));
+      }
     }
     if (segs.length > 1) parts.push(segs.join(""));
   }
-  for (let lng = -180; lng <= 180; lng += 30) {
+  for (let lng = 60; lng <= 85; lng += 5) {
     const segs = [];
-    for (let lat = -80; lat <= 80; lat += 2) {
+    for (let lat = 20; lat <= 45; lat += 1) {
       const [x, y] = merc(lng, lat, s, ox, oy);
-      if (x >= 0 && x <= w && y >= 0 && y <= h) segs.push((segs.length === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1));
+      if (x >= -50 && x <= w + 50 && y >= -50 && y <= h + 50) {
+        segs.push((segs.length === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1));
+      }
     }
     if (segs.length > 1) parts.push(segs.join(""));
   }
@@ -133,43 +127,10 @@ const DATA_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json
 
 export default function MilitaryMapEmbed() {
   const containerRef = useRef(null);
-  const [dims, setDims] = useState({ w: 800, h: 420 });
+  const [dims, setDims] = useState({ w: 900, h: 480 });
   const [feats, setFeats] = useState(null);
-  const [hM, setHM] = useState(null);
-  const [activeTab, setActiveTab] = useState('vector'); // 'vector' | 'satellite'
-
-  // Sargodha coordinates: 32.0836° N, 72.6711° E
-  const markers = [
-    {
-      label: "Zavyora Tech HQ",
-      description: "Rehmat Plaza, University Road, Sargodha, Pakistan",
-      latitude: 32.0836,
-      longitude: 72.6711,
-      color: "#00E5FF",
-      isHQ: true
-    },
-    {
-      label: "North America Cloud Relay",
-      description: "Enterprise Client Hub",
-      latitude: 37.7749,
-      longitude: -122.4194,
-      color: "#00A7E1"
-    },
-    {
-      label: "EMEA Cloud Gateway",
-      description: "Frankfurt Edge Zone",
-      latitude: 50.1109,
-      longitude: 8.6821,
-      color: "#6366F1"
-    },
-    {
-      label: "APAC Edge Cluster",
-      description: "Singapore Financial Mesh",
-      latitude: 1.3521,
-      longitude: 103.8198,
-      color: "#10B981"
-    }
-  ];
+  const [isHovered, setIsHovered] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(4.2); // Default zoomed directly on Sargodha / Pakistan region
 
   useEffect(() => {
     const el = containerRef.current;
@@ -196,68 +157,88 @@ export default function MilitaryMapEmbed() {
   }, []);
 
   const { w: W, h: H } = dims;
-  const [S, OX, OY] = useMemo(() => getProj(W, H), [W, H]);
+
+  // Calculate projection centered precisely on Sargodha
+  const [S, OX, OY] = useMemo(() => {
+    const baseS = (W / (2 * Math.PI)) * zoomLevel;
+    // Sargodha center
+    const targetLng = SARGODHA_COORDS.lng * D2R;
+    const targetLat = clamp(SARGODHA_COORDS.lat, -MLAT, MLAT) * D2R;
+    const targetY = -baseS * Math.log(Math.tan(Math.PI / 4 + targetLat / 2));
+    
+    const ox = W / 2 - baseS * targetLng;
+    const oy = H / 2 - targetY;
+    return [baseS, ox, oy];
+  }, [W, H, zoomLevel]);
 
   const cList = useMemo(() => {
     if (!feats) return [];
     const out = [];
     for (const f of feats) {
-      const pad = String(f.id).padStart(3, "0");
-      const e = CD[pad];
-      const a3 = e ? e[0] : pad;
-      const nm = e ? e[1] : a3;
-      if (a3 === "ATA") continue;
+      const isPak = String(f.id).padStart(3, "0") === "586";
       const d = buildPath(f.type, f.coords, S, OX, OY, W);
       if (!d) continue;
-      out.push({ id: a3, name: nm, pathD: d });
+      out.push({ id: f.id, isPak, pathD: d });
     }
     return out;
   }, [feats, S, OX, OY, W]);
 
   const grat = useMemo(() => buildGraticule(S, OX, OY, W, H), [S, OX, OY, W, H]);
 
+  // Sargodha pin pixel coordinates
+  const [pinX, pinY] = useMemo(() => {
+    return merc(SARGODHA_COORDS.lng, SARGODHA_COORDS.lat, S, OX, OY);
+  }, [S, OX, OY]);
+
   return (
     <div className="w-full rounded-[32px] glassy-card border border-slate-800/90 overflow-hidden shadow-2xl relative flex flex-col">
       {/* Top HUD Control Bar */}
-      <div className="px-6 py-4 border-b border-slate-800/80 bg-slate-950/70 flex flex-wrap items-center justify-between gap-4 z-20">
+      <div className="px-6 py-4 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl flex flex-wrap items-center justify-between gap-4 z-20">
         <div className="flex items-center gap-3">
-          <span className="relative flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E5FF] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#00A7E1]"></span>
+          <span className="relative flex h-3.5 w-3.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E5FF] opacity-80"></span>
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#00A7E1]"></span>
           </span>
           <div>
             <h4 className="text-xs sm:text-sm font-bold text-white font-mono tracking-wider flex items-center gap-2">
-              <span>HEADQUARTERS & GLOBAL RELAYS</span>
+              <span>TACTICAL HQ LOCATION MATRIX</span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#00A7E1]/20 border border-[#00A7E1]/50 text-[#00E5FF]">
+                ZOOM: {zoomLevel.toFixed(1)}x
+              </span>
             </h4>
-            <p className="text-[11px] text-slate-400 font-mono">
-              Rehmat Plaza, University Road, Sargodha
+            <p className="text-[11px] text-slate-400 font-mono flex items-center gap-1.5 mt-0.5">
+              <Crosshair className="w-3 h-3 text-[#00E5FF]" />
+              <span>Target: Rehman Plaza, University Road, Sargodha</span>
             </p>
           </div>
         </div>
 
-        {/* Tab switcher: Tactical Vector vs Satellite Google Map */}
-        <div className="flex items-center gap-2 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        {/* Tactical Zoom & Reset Controls */}
+        <div className="flex items-center gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
           <button
             type="button"
-            onClick={() => setActiveTab('vector')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono tracking-wide transition-all ${
-              activeTab === 'vector'
-                ? 'bg-[#00A7E1] text-slate-950 font-bold shadow-md shadow-[#00A7E1]/20'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            title="Zoom In"
+            onClick={() => setZoomLevel(prev => Math.min(prev + 1.2, 9.0))}
+            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            Tactical Vector
+            <ZoomIn className="w-4 h-4 text-[#00E5FF]" />
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('satellite')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono tracking-wide transition-all ${
-              activeTab === 'satellite'
-                ? 'bg-[#00A7E1] text-slate-950 font-bold shadow-md shadow-[#00A7E1]/20'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            title="Zoom Out"
+            onClick={() => setZoomLevel(prev => Math.max(prev - 1.2, 2.0))}
+            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            Satellite Map
+            <ZoomOut className="w-4 h-4 text-slate-400" />
+          </button>
+          <div className="w-[1px] h-4 bg-slate-800 mx-0.5" />
+          <button
+            type="button"
+            title="Reset Zoom"
+            onClick={() => setZoomLevel(4.2)}
+            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
           </button>
         </div>
       </div>
@@ -265,142 +246,168 @@ export default function MilitaryMapEmbed() {
       {/* Map Area */}
       <div 
         ref={containerRef}
-        className="w-full h-[380px] sm:h-[450px] relative bg-[#0a0d13] overflow-hidden"
+        className="w-full h-[400px] sm:h-[480px] relative bg-[#070b14] overflow-hidden select-none"
       >
-        {activeTab === 'vector' ? (
-          <>
-            {/* SVG Tactical Vector Map */}
-            <svg
-              width={W}
-              height={H}
-              viewBox={`0 0 ${W} ${H}`}
-              className="w-full h-full block"
-              style={{ background: '#0a0d14' }}
+        {/* SVG Tactical Vector Map */}
+        <svg
+          width={W}
+          height={H}
+          viewBox={`0 0 ${W} ${H}`}
+          className="w-full h-full block"
+          style={{ background: 'radial-gradient(ellipse at center, #0a1122 0%, #050811 100%)' }}
+        >
+          <defs>
+            <radialGradient id="hqRadial" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#00E5FF" stopOpacity="0.35" />
+              <stop offset="40%" stopColor="#00A7E1" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#00A7E1" stopOpacity="0" />
+            </radialGradient>
+            <filter id="hqGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* Graticule Grid */}
+          {grat && (
+            <path
+              d={grat}
+              fill="none"
+              stroke="#00A7E1"
+              strokeWidth="0.6"
+              strokeOpacity="0.15"
+              strokeDasharray="4 4"
+            />
+          )}
+
+          {/* Landmass Paths */}
+          {cList.map(c => {
+            return (
+              <path
+                key={c.id}
+                d={c.pathD}
+                fill={c.isPak ? "rgba(0, 167, 225, 0.18)" : "#0f1624"}
+                stroke={c.isPak ? "#00E5FF" : "#1e293b"}
+                strokeWidth={c.isPak ? "1.8" : "0.75"}
+                vectorEffect="non-scaling-stroke"
+                className="transition-colors duration-300"
+              />
+            );
+          })}
+
+          {/* Concentric Radar Rings Centered on Sargodha */}
+          <g transform={`translate(${pinX.toFixed(1)}, ${pinY.toFixed(1)})`}>
+            {/* Ambient Pulse Field */}
+            <circle r="120" fill="url(#hqRadial)" />
+            <circle r="90" fill="none" stroke="#00E5FF" strokeWidth="0.75" strokeOpacity="0.2" strokeDasharray="3 5" />
+            <circle r="55" fill="none" stroke="#00E5FF" strokeWidth="1" strokeOpacity="0.35" />
+            
+            {/* Animated Scanning Radar Sweep */}
+            <line x1="-30" y1="0" x2="30" y2="0" stroke="#00E5FF" strokeWidth="1" strokeOpacity="0.6" />
+            <line x1="0" y1="-30" x2="0" y2="30" stroke="#00E5FF" strokeWidth="1" strokeOpacity="0.6" />
+
+            {/* Target Reticle */}
+            <circle r="28" fill="none" stroke="#00A7E1" strokeWidth="1" strokeOpacity="0.4" />
+            <circle r="16" fill="#00E5FF" opacity="0.2" className="animate-ping" />
+            <circle r="8" fill="#00E5FF" opacity="0.4" />
+            <circle r="4.5" fill="#ffffff" filter="url(#hqGlow)" />
+          </g>
+        </svg>
+
+        {/* Prominent Sargodha HQ Point Trigger & Interactive Indicator */}
+        <div
+          style={{
+            position: 'absolute',
+            left: `${pinX}px`,
+            top: `${pinY}px`,
+            transform: 'translate(-50%, -50%)',
+          }}
+          className="cursor-pointer z-30 group"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onClick={() => setIsHovered(prev => !prev)}
+        >
+          {/* Invisible larger hit target */}
+          <div className="w-16 h-16 rounded-full -translate-x-1/2 -translate-y-1/2 absolute" />
+
+          {/* Interactive Floating Pulse Badge */}
+          <div className="relative -top-11 -left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1.5 rounded-full bg-slate-950/90 border border-[#00E5FF] shadow-[0_0_20px_rgba(0,229,255,0.4)] flex items-center gap-2 group-hover:scale-105 group-hover:border-[#00E5FF] transition-all">
+            <span className="w-2 h-2 rounded-full bg-[#00E5FF] animate-pulse" />
+            <span className="text-xs font-mono font-bold text-white tracking-wider">
+              SARGODHA HQ
+            </span>
+            <MapPin className="w-3.5 h-3.5 text-[#00E5FF]" />
+          </div>
+
+          {/* Detailed Floating Hover Card for Rehman Plaza, University Road, Sargodha */}
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            animate={{ 
+              opacity: isHovered ? 1 : 0, 
+              y: isHovered ? 0 : 10, 
+              scale: isHovered ? 1 : 0.95,
+              pointerEvents: isHovered ? 'auto' : 'none'
+            }}
+            transition={{ duration: 0.2 }}
+            className="absolute top-4 left-1/2 -translate-x-1/2 w-72 sm:w-80 p-4 rounded-2xl bg-slate-950/95 border border-[#00E5FF]/70 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.85)] z-40 text-left"
+          >
+            <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#00E5FF] flex items-center gap-1.5">
+                <Navigation className="w-3 h-3 text-[#00E5FF]" />
+                VERIFIED HEADQUARTERS
+              </span>
+              <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30">
+                ACTIVE
+              </span>
+            </div>
+
+            <h5 className="text-sm font-bold text-white font-mono mb-1">
+              {SARGODHA_COORDS.name}
+            </h5>
+            
+            <p className="text-xs text-slate-200 font-light leading-relaxed mb-3 flex items-start gap-1.5">
+              <MapPin className="w-4 h-4 text-[#00A7E1] shrink-0 mt-0.5" />
+              <span>{SARGODHA_COORDS.location}</span>
+            </p>
+
+            <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-300 font-mono mb-3">
+              <span className="text-[#00E5FF] block mb-0.5">Global Grid:</span>
+              32.0836° N, 72.6711° E (Punjab, Pakistan)
+            </div>
+
+            <a
+              href="https://maps.google.com/?q=Rehmat+Plaza+University+Road+Sargodha"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2 px-3 rounded-lg bg-[#00A7E1]/20 hover:bg-[#00A7E1]/30 border border-[#00A7E1]/60 text-xs text-[#00E5FF] font-mono font-semibold flex items-center justify-center gap-1.5 transition-colors"
             >
-              <defs>
-                <linearGradient id="vectorGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#00A7E1" stopOpacity="0.08" />
-                  <stop offset="100%" stopColor="#030712" stopOpacity="0.8" />
-                </linearGradient>
-                <filter id="hqGlow" x="-50%" y="-50%" width="200%" height="200%">
-                  <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-                  <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-              </defs>
+              <span>Navigate in Google Maps</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </motion.div>
+        </div>
 
-              <rect width={W} height={H} fill="#060910" />
-              <rect width={W} height={H} fill="url(#vectorGlow)" />
+        {/* Ambient Corner Tactical HUD Markers */}
+        <div className="absolute top-4 left-6 pointer-events-none z-10 hidden sm:flex flex-col gap-1 text-[10px] font-mono text-slate-400">
+          <span className="text-[#00E5FF]">SECTOR: ASIA-SOUTH / PAK</span>
+          <span>LAT: 32.0836° N</span>
+          <span>LNG: 72.6711° E</span>
+        </div>
 
-              {/* Graticule Grid */}
-              {grat && (
-                <path
-                  d={grat}
-                  fill="none"
-                  stroke="#1e293b"
-                  strokeWidth="0.5"
-                  strokeOpacity="0.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-              )}
-
-              {/* Landmass Paths */}
-              {cList.map(c => {
-                const isPak = c.id === "PAK";
-                return (
-                  <path
-                    key={c.id}
-                    d={c.pathD}
-                    fill={isPak ? "#00A7E125" : "#131b26"}
-                    stroke={isPak ? "#00E5FF" : "#1e293b"}
-                    strokeWidth={isPak ? "1.2" : "0.5"}
-                    vectorEffect="non-scaling-stroke"
-                    className="transition-colors duration-200 hover:fill-[#00A7E130]"
-                  />
-                );
-              })}
-
-              {/* Markers with Sargodha HQ highlighted */}
-              {markers.map((m, i) => {
-                const [mx, my] = merc(m.longitude, m.latitude, S, OX, OY);
-                if (mx < -20 || mx > W + 20 || my < -20 || my > H + 20) return null;
-                const isHQ = m.isHQ;
-
-                return (
-                  <g
-                    key={m.label + i}
-                    transform={`translate(${mx.toFixed(1)}, ${my.toFixed(1)})`}
-                    className="cursor-pointer group"
-                    onMouseEnter={() => setHM(m)}
-                    onMouseLeave={() => setHM(null)}
-                  >
-                    {isHQ && (
-                      <>
-                        <circle r="22" fill="#00E5FF" opacity="0.1" className="animate-ping" />
-                        <circle r="12" fill="#00E5FF" opacity="0.25" />
-                        <circle r="7" fill="#00E5FF" filter="url(#hqGlow)" />
-                        <circle r="3" fill="#ffffff" />
-                        {/* Static HQ Label */}
-                        <text
-                          x="16"
-                          y="4"
-                          fill="#00E5FF"
-                          fontSize="11"
-                          fontFamily="monospace"
-                          fontWeight="bold"
-                          className="drop-shadow-md select-none"
-                        >
-                          ZAVYORA HQ (Sargodha)
-                        </text>
-                      </>
-                    )}
-
-                    {!isHQ && (
-                      <>
-                        <circle r="9" fill={m.color} opacity="0.15" />
-                        <circle r="4" fill={m.color} />
-                      </>
-                    )}
-                  </g>
-                );
-              })}
-            </svg>
-
-            {/* Hover Tooltip */}
-            {hM && (
-              <div 
-                className="absolute bottom-4 left-6 z-30 p-3.5 rounded-2xl bg-slate-900/95 border border-[#00A7E1]/50 backdrop-blur-xl shadow-2xl flex flex-col gap-1 max-w-sm"
-              >
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#00E5FF]" />
-                  <span className="text-xs font-bold text-white font-mono">{hM.label}</span>
-                </div>
-                <p className="text-[11px] text-slate-300 font-light leading-relaxed">
-                  {hM.description}
-                </p>
-              </div>
-            )}
-          </>
-        ) : (
-          /* Real Google Maps Satellite View for Rehmat Plaza University Road Sargodha */
-          <iframe
-            title="Zavyora Tech HQ Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3380.750567677931!2d72.6711!3d32.0836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x392177b949868779%3A0xc3f7a63ce5d9a9!2sUniversity%20Rd%2C%20Sargodha%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
-            className="w-full h-full border-0 filter invert-[0.9] hue-rotate-[180deg] contrast-125"
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        )}
+        <div className="absolute bottom-4 right-6 pointer-events-none z-10 hidden sm:flex items-center gap-2 text-[10px] font-mono text-slate-500">
+          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>GRID LOCK: REHMAN PLAZA SARGODHA</span>
+        </div>
       </div>
 
       {/* Footer Info Banner */}
-      <div className="px-6 py-3.5 bg-slate-950/80 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-400">
+      <div className="px-6 py-3.5 bg-slate-950/90 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-400">
         <div className="flex items-center gap-2">
           <Navigation className="w-3.5 h-3.5 text-[#00E5FF]" />
-          <span>Coordinates: 32.0836° N, 72.6711° E • Rehmat Plaza, Sargodha</span>
+          <span>Coordinates: 32.0836° N, 72.6711° E • Rehman Plaza, University Road, Sargodha</span>
         </div>
 
         <a
@@ -409,7 +416,7 @@ export default function MilitaryMapEmbed() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-[#00A7E1] hover:text-[#00E5FF] transition-colors"
         >
-          <span>Open in Google Maps</span>
+          <span>Open Direct Direction</span>
           <ExternalLink className="w-3 h-3" />
         </a>
       </div>

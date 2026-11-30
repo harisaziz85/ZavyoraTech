@@ -138,7 +138,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">Headquarters</span>
-                  <span className="text-sm font-semibold text-white">Rehmat Plaza, University Road, Sargodha</span>
+                  <span className="text-sm font-semibold text-white">Rehman Plaza, University Road, Sargodha</span>
                 </div>
               </div>
             </div>
