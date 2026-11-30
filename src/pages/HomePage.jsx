@@ -5,8 +5,9 @@ import ServicesSection from '../components/ServicesSection';
 import ProjectsSection from '../components/ProjectsSection';
 import TechStackSection from '../components/TechStackSection';
 import WorkflowSection from '../components/WorkflowSection';
-import FAQSection from '../components/FAQSection';
+import HomeBlogsSection from '../components/HomeBlogsSection';
 import TestimonialsSection from '../components/TestimonialsSection';
+import FAQSection from '../components/FAQSection';
 import SaaSProductsSection from '../components/SaaSProductsSection';
 import ContactSection from '../components/ContactSection';
 import DotmarkBanner from '../components/DotmarkBanner';
@@ -29,6 +30,8 @@ export default function HomePage() {
       <SectionDivider accent="#00E5FF" />
       <WorkflowSection />
       <SectionDivider accent="#00A7E1" />
+      <HomeBlogsSection />
+      <SectionDivider accent="#00E5FF" />
       <TestimonialsSection />
       <SectionDivider accent="#6366F1" />
       <FAQSection />

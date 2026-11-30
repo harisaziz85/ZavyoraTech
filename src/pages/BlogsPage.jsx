@@ -145,10 +145,10 @@ export default function BlogsPage() {
       <section className="relative z-10 w-full px-[2%] pt-28 pb-20 flex flex-col items-center text-center overflow-hidden border-b border-cyan-950/40">
         {/* Ambient Dark Tech Background Image */}
         <div 
-          className="absolute inset-0 bg-cover bg-center pointer-events-none scale-105 opacity-50"
-          style={{ backgroundImage: `url('/assets/hero_main.jpg')` }}
+          className="absolute inset-0 bg-cover bg-center pointer-events-none scale-105 opacity-60"
+          style={{ backgroundImage: `url('/assets/hero_blogs.jpg')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/50 to-[#030712]/80 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/50 to-[#030712]/85 pointer-events-none" />
         <div className="absolute inset-0 bg-[#001026]/40 pointer-events-none" />
         
         {/* Ambient Cyan Glow */}
