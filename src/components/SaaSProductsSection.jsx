@@ -221,23 +221,25 @@ export default function SaaSProductsSection() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons: View Details & Visit Product */}
               <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-slate-800/80">
                 <Link
-                  to="/contact"
-                  className="w-full sm:w-auto px-7 py-3.5 rounded-full glassy-btn-primary text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#00A7E1]/25"
+                  to={`/products/${active.id}`}
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-full glassy-btn-primary text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[#00A7E1]/25 hover:scale-105 transition-all"
                 >
-                  <span className="relative z-10">Request Enterprise Demo</span>
+                  <span className="relative z-10">View Details</span>
                   <ArrowRight className="w-4 h-4 relative z-10" />
                 </Link>
 
-                <Link
-                  to={`/products/${active.id}`}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-full glassy-btn-secondary text-slate-200 hover:text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
+                <a
+                  href={`/products/${active.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-full glassy-btn-secondary text-slate-200 hover:text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer hover:border-[#00A7E1]/60 transition-all"
                 >
-                  <span className="relative z-10">View Architecture Spec</span>
-                  <ChevronRight className="w-4 h-4 relative z-10" />
-                </Link>
+                  <span className="relative z-10">Visit Product</span>
+                  <ExternalLink className="w-4 h-4 relative z-10 text-[#00E5FF]" />
+                </a>
               </div>
             </div>
 
