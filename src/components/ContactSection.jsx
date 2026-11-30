@@ -5,6 +5,7 @@ import {
   Sparkles, ShieldCheck, ArrowRight, MessageSquare, 
   Building2, User, Globe
 } from 'lucide-react';
+import MilitaryMapEmbed from './MilitaryMapEmbed';
 
 /**
  * Enterprise Software House Contact Us Section
@@ -136,8 +137,8 @@ export default function ContactSection() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">Office Location</span>
-                  <span className="text-sm font-semibold text-white">Rehmat Plaza, Sargodha</span>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block">Headquarters</span>
+                  <span className="text-sm font-semibold text-white">Rehmat Plaza, University Road, Sargodha</span>
                 </div>
               </div>
             </div>
@@ -297,6 +298,17 @@ export default function ContactSection() {
         </motion.div>
 
       </div>
+
+      {/* Global & Local Interactive HQ Map (Framer MapEmbedByZ) */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="w-full max-w-6xl mt-14"
+      >
+        <MilitaryMapEmbed />
+      </motion.div>
 
     </section>
   );
