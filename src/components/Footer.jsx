@@ -235,9 +235,8 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center gap-6">
-          <a href="#" className="hover:text-slate-200 transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-slate-200 transition-colors">Terms of Service</a>
-          <a href="#" className="hover:text-slate-200 transition-colors">Security Disclosures</a>
+          <Link to="/privacy-policy" className="hover:text-[#00E5FF] transition-colors">Privacy Policy</Link>
+          <Link to="/terms-and-conditions" className="hover:text-[#00E5FF] transition-colors">Terms & Conditions</Link>
         </div>
       </div>
 
