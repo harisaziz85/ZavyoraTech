@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import MouseTrail from '../components/MouseTrail';
 import WelcomeAudio from '../components/WelcomeAudio';
+import LoadingScreen from '../components/LoadingScreen';
 
 export default function RootLayout() {
   const { pathname } = useLocation();
@@ -55,6 +56,9 @@ export default function RootLayout() {
       <div className="absolute top-[-5%] left-[15%] w-[700px] h-[700px] bg-gradient-to-br from-[#00A7E1]/12 to-cyan-500/0 rounded-full blur-[200px] pointer-events-none" />
       <div className="absolute top-[35%] right-[5%] w-[650px] h-[650px] bg-gradient-to-bl from-blue-600/10 to-indigo-800/0 rounded-full blur-[220px] pointer-events-none" />
       <div className="absolute top-[70%] left-[10%] w-[600px] h-[600px] bg-gradient-to-tr from-[#00A7E1]/8 to-transparent rounded-full blur-[210px] pointer-events-none" />
+
+      {/* Global High-Tech Cybernetic Preloader */}
+      <LoadingScreen />
 
       {/* Global Framer Mouse Trail Cursor */}
       <MouseTrail 

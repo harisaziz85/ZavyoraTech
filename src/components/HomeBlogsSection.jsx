@@ -231,9 +231,9 @@ export default function HomeBlogsSection() {
                 </div>
 
                 <Link
-                  to="/blogs"
+                  to={`/blogs/${post.id}`}
                   className="p-2 rounded-full bg-slate-800/80 group-hover:bg-[#00A7E1] text-slate-300 group-hover:text-slate-950 transition-all duration-200"
-                  title="Read on Blogs page"
+                  title="Read full article"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </Link>

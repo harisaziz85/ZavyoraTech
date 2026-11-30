@@ -83,8 +83,8 @@ export default function ContactSection() {
         </p>
       </motion.div>
 
-      {/* Main 2-Column Contact Layout */}
-      <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      {/* Main 2-Column Contact Layout (Aligned to max-w-7xl exactly like Footer CTA) */}
+      <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
         {/* LEFT COLUMN: Agency Pitch, Contact Points, & Direct SLA */}
         <motion.div
@@ -299,13 +299,13 @@ export default function ContactSection() {
 
       </div>
 
-      {/* Global & Local Interactive HQ Map (Framer MapEmbedByZ) */}
+      {/* Global & Local Interactive HQ Map (Framer MapEmbedByZ aligned to max-w-7xl) */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className="w-full max-w-6xl mt-14"
+        className="w-full max-w-7xl mx-auto mt-14"
       >
         <MilitaryMapEmbed />
       </motion.div>

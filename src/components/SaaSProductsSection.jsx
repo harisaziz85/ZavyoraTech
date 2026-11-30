@@ -232,7 +232,7 @@ export default function SaaSProductsSection() {
                 </Link>
 
                 <Link
-                  to="/contact"
+                  to={`/products/${active.id}`}
                   className="w-full sm:w-auto px-6 py-3.5 rounded-full glassy-btn-secondary text-slate-200 hover:text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span className="relative z-10">View Architecture Spec</span>

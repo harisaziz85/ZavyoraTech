@@ -261,7 +261,7 @@ export default function BlogsPage() {
                   </div>
 
                   <Link 
-                    to="/contact" 
+                    to={`/blogs/${featuredPost.id}`} 
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00A7E1] to-[#00E5FF] text-slate-950 font-bold text-xs uppercase tracking-wider hover:shadow-lg hover:shadow-[#00A7E1]/30 hover:scale-105 transition-all"
                   >
                     <span>Read Article</span>
@@ -359,7 +359,7 @@ export default function BlogsPage() {
                   </div>
 
                   <Link 
-                    to="/contact" 
+                    to={`/blogs/${post.id}`} 
                     className="p-2 rounded-full bg-slate-800/80 group-hover:bg-[#00A7E1] text-slate-300 group-hover:text-slate-950 transition-all duration-200"
                     title="Read article"
                   >

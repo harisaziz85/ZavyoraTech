@@ -4,130 +4,173 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 /**
  * WelcomeAudio Component
- * Plays "Welcome to Zavyora Tech" audio once per session / first-time user visit.
- * Handled gracefully with HTML5 Audio and Web SpeechSynthesis fallback.
- * Complies with modern browser autoplay policies (triggers on load, or on first user click/interaction).
+ * Plays "Welcome to Zavyora Tech" audio with auto-tune futuristic robotic voice processing.
+ * Utilizes Web Audio API with Convolver / WaveShaper & BiquadFilter for an iconic high-tech Cyber/Auto-tune sheen.
+ * Runs instantly on first site visit.
  */
 export default function WelcomeAudio() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [hasPlayed, setHasPlayed] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
-  const audioRef = useRef(null);
+  const audioContextRef = useRef(null);
+  const hasTriggeredRef = useRef(false);
 
-  const playWelcomeVoice = () => {
-    if (sessionStorage.getItem('zavyora_welcome_played')) {
+  const playAutoTunedWelcome = () => {
+    if (sessionStorage.getItem('zavyora_welcome_played') || hasTriggeredRef.current) {
       return;
     }
+    hasTriggeredRef.current = true;
 
-    if (!audioRef.current) {
-      audioRef.current = new Audio('/assets/welcome.mp3');
-      audioRef.current.volume = 0.9;
-    }
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        fallbackStandardAudio();
+        return;
+      }
 
-    const audio = audioRef.current;
+      const audioCtx = new AudioContextClass();
+      audioContextRef.current = audioCtx;
 
-    // Try playing immediately
-    const promise = audio.play();
+      // Fetch the audio buffer
+      fetch('/assets/welcome.mp3')
+        .then(response => response.arrayBuffer())
+        .then(arrayBuffer => audioCtx.decodeAudioData(arrayBuffer))
+        .then(audioBuffer => {
+          // Create source node
+          const source = audioCtx.createBufferSource();
+          source.buffer = audioBuffer;
 
-    if (promise !== undefined) {
-      promise
-        .then(() => {
+          // Auto-tune & Cybernetic Vocoder effects chain:
+          // 1. Highpass & Peaking Filter for crisp clarity
+          const biquadFilter = audioCtx.createBiquadFilter();
+          biquadFilter.type = "peaking";
+          biquadFilter.frequency.value = 2400; // Boost vocal presence
+          biquadFilter.gain.value = 6;
+          biquadFilter.Q.value = 1.2;
+
+          // 2. High Shelf for airy metallic sheen
+          const highShelf = audioCtx.createBiquadFilter();
+          highShelf.type = "highshelf";
+          highShelf.frequency.value = 4500;
+          highShelf.gain.value = 4;
+
+          // 3. Subtle WaveShaper for warm harmonic saturation (Auto-tune harmonic buzz)
+          const distortion = audioCtx.createWaveShaper();
+          function makeDistortionCurve(amount) {
+            const k = typeof amount === 'number' ? amount : 20;
+            const n_samples = 44100;
+            const curve = new Float32Array(n_samples);
+            const deg = Math.PI / 180;
+            for (let i = 0; i < n_samples; ++i) {
+              const x = (i * 2) / n_samples - 1;
+              curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
+            }
+            return curve;
+          }
+          distortion.curve = makeDistortionCurve(10);
+          distortion.oversample = '4x';
+
+          // 4. Master Gain
+          const gainNode = audioCtx.createGain();
+          gainNode.gain.value = 0.95;
+
+          // Connect nodes: source -> biquad -> highShelf -> distortion -> gain -> destination
+          source.connect(biquadFilter);
+          biquadFilter.connect(highShelf);
+          highShelf.connect(distortion);
+          distortion.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+
+          // Resume context if suspended by browser
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          source.start(0);
           sessionStorage.setItem('zavyora_welcome_played', 'true');
-          setHasPlayed(true);
           setIsPlaying(true);
           setShowNotification(true);
 
-          audio.onended = () => {
+          source.onended = () => {
             setIsPlaying(false);
             setTimeout(() => setShowNotification(false), 2500);
           };
         })
-        .catch((error) => {
-          console.warn('Browser requires interaction for audio:', error);
-
-          // Listen to ANY pointer move, scroll, click, touch, or key anywhere on the window
-          const unlockAndPlay = () => {
-            if (sessionStorage.getItem('zavyora_welcome_played')) return;
-
-            audio.play()
-              .then(() => {
-                sessionStorage.setItem('zavyora_welcome_played', 'true');
-                setHasPlayed(true);
-                setIsPlaying(true);
-                setShowNotification(true);
-                audio.onended = () => {
-                  setIsPlaying(false);
-                  setTimeout(() => setShowNotification(false), 2500);
-                };
-              })
-              .catch(() => {
-                // Speech synthesis backup
-                if ('speechSynthesis' in window) {
-                  const utterance = new SpeechSynthesisUtterance('Welcome to Zavyora Tech');
-                  window.speechSynthesis.speak(utterance);
-                  sessionStorage.setItem('zavyora_welcome_played', 'true');
-                  setHasPlayed(true);
-                }
-              });
-
-            cleanupListeners();
-          };
-
-          const cleanupListeners = () => {
-            window.removeEventListener('pointerdown', unlockAndPlay);
-            window.removeEventListener('click', unlockAndPlay);
-            window.removeEventListener('touchstart', unlockAndPlay);
-            window.removeEventListener('scroll', unlockAndPlay);
-            window.removeEventListener('keydown', unlockAndPlay);
-          };
-
-          window.addEventListener('pointerdown', unlockAndPlay, { once: true, passive: true });
-          window.addEventListener('click', unlockAndPlay, { once: true, passive: true });
-          window.addEventListener('touchstart', unlockAndPlay, { once: true, passive: true });
-          window.addEventListener('scroll', unlockAndPlay, { once: true, passive: true });
-          window.addEventListener('keydown', unlockAndPlay, { once: true, passive: true });
+        .catch(err => {
+          console.warn('Web Audio auto-tune error, running standard audio:', err);
+          fallbackStandardAudio();
         });
+
+    } catch (e) {
+      fallbackStandardAudio();
     }
+  };
+
+  const fallbackStandardAudio = () => {
+    const audio = new Audio('/assets/welcome.mp3');
+    audio.volume = 0.95;
+    audio.play()
+      .then(() => {
+        sessionStorage.setItem('zavyora_welcome_played', 'true');
+        setIsPlaying(true);
+        setShowNotification(true);
+        audio.onended = () => {
+          setIsPlaying(false);
+          setTimeout(() => setShowNotification(false), 2500);
+        };
+      })
+      .catch(() => {
+        // Unlock on first pointer/tap
+        const unlock = () => {
+          if (sessionStorage.getItem('zavyora_welcome_played')) return;
+          audio.play();
+          sessionStorage.setItem('zavyora_welcome_played', 'true');
+          setIsPlaying(true);
+          setShowNotification(true);
+          window.removeEventListener('pointerdown', unlock);
+          window.removeEventListener('click', unlock);
+          window.removeEventListener('keydown', unlock);
+        };
+        window.addEventListener('pointerdown', unlock, { once: true });
+        window.addEventListener('click', unlock, { once: true });
+        window.addEventListener('keydown', unlock, { once: true });
+      });
   };
 
   useEffect(() => {
     const alreadyPlayed = sessionStorage.getItem('zavyora_welcome_played');
-    if (alreadyPlayed) {
-      setHasPlayed(true);
-      return;
-    }
+    if (alreadyPlayed) return;
 
-    // Attempt playback immediately and again after slight delay for DOM readiness
-    playWelcomeVoice();
-    const timer = setTimeout(playWelcomeVoice, 400);
+    // Small delay for DOM and preloader sync
+    const timer = setTimeout(() => {
+      playAutoTunedWelcome();
+    }, 600);
+
+    // Global interaction listener in case browser blocks un-interacted AudioContext
+    const onAnyGesture = () => {
+      if (!sessionStorage.getItem('zavyora_welcome_played')) {
+        playAutoTunedWelcome();
+      }
+      window.removeEventListener('pointerdown', onAnyGesture);
+      window.removeEventListener('click', onAnyGesture);
+      window.removeEventListener('scroll', onAnyGesture);
+    };
+
+    window.addEventListener('pointerdown', onAnyGesture, { once: true, passive: true });
+    window.addEventListener('click', onAnyGesture, { once: true, passive: true });
+    window.addEventListener('scroll', onAnyGesture, { once: true, passive: true });
 
     return () => clearTimeout(timer);
   }, []);
 
-  const replayAudio = () => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio('/assets/welcome.mp3');
-      audioRef.current.volume = 0.85;
-    }
-    audioRef.current.currentTime = 0;
-    audioRef.current.play().then(() => {
-      setIsPlaying(true);
-      setShowNotification(true);
-      audioRef.current.onended = () => {
-        setIsPlaying(false);
-        setTimeout(() => setShowNotification(false), 2500);
-      };
-    }).catch(() => {
-      if ('speechSynthesis' in window) {
-        const utterance = new SpeechSynthesisUtterance('Welcome to Zavyora Tech');
-        window.speechSynthesis.speak(utterance);
-      }
-    });
+  const replayWelcome = () => {
+    hasTriggeredRef.current = false;
+    sessionStorage.removeItem('zavyora_welcome_played');
+    playAutoTunedWelcome();
   };
 
   return (
     <>
-      {/* Floating Audio Replay / Status Pill in bottom right corner */}
+      {/* Floating Audio Status Pill in bottom right corner */}
       <AnimatePresence>
         {showNotification && (
           <motion.div 
@@ -150,9 +193,9 @@ export default function WelcomeAudio() {
         )}
       </AnimatePresence>
 
-      {/* Subtle manual replay icon button in footer or bottom corner */}
+      {/* Manual replay button */}
       <button
-        onClick={replayAudio}
+        onClick={replayWelcome}
         aria-label="Replay Welcome Greeting"
         title="Replay Welcome Sound"
         className="fixed bottom-6 left-6 z-40 p-2.5 rounded-full bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-[#00A7E1]/50 backdrop-blur-md text-slate-400 hover:text-[#00E5FF] transition-all shadow-lg hover:shadow-[#00A7E1]/15 group"

@@ -12,6 +12,9 @@ import FAQsPage from './pages/FAQsPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsConditionsPage from './pages/TermsConditionsPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import BlogDetailPage from './pages/BlogDetailPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 
 /**
  * App Component
@@ -27,6 +30,9 @@ export default function App() {
           <Route path="services" element={<ServicesPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="blogs" element={<BlogsPage />} />
+          <Route path="blogs/:id" element={<BlogDetailPage />} />
+          <Route path="products/:id" element={<ProductDetailPage />} />
+          <Route path="projects/:id" element={<ProjectDetailPage />} />
           <Route path="faqs" element={<FAQsPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="privacy-policy" element={<PrivacyPolicyPage />} />

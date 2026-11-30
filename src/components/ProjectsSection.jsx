@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ChevronUp, ChevronDown, ArrowRight, ExternalLink, Sparkles, Layers } from 'lucide-react';
 
 /**
@@ -297,13 +298,13 @@ export default function ProjectsSection() {
                 </div>
 
                 {/* Glassy Action CTA */}
-                <a
-                  href={activeProject.link}
-                  className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full glassy-btn-primary text-white font-semibold text-xs sm:text-sm tracking-wide cursor-pointer"
+                <Link
+                  to={`/projects/${activeProject.id}`}
+                  className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full glassy-btn-primary text-white font-semibold text-xs sm:text-sm tracking-wide cursor-pointer hover:shadow-lg hover:shadow-[#00A7E1]/25 transition-all"
                 >
                   <span className="relative z-10">View Project Deliverables</span>
                   <ArrowRight className="w-4 h-4 relative z-10" />
-                </a>
+                </Link>
               </motion.div>
             </AnimatePresence>
           </div>
