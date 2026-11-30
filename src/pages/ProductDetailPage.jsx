@@ -166,41 +166,31 @@ export default function ProductDetailPage() {
       </section>
 
       {/* Main Details Body */}
-      <div id="specs" className="relative z-10 w-full max-w-7xl mx-auto px-[2%] py-16 flex flex-col gap-14">
+      <div id="specs" className="relative z-10 w-full max-w-7xl mx-auto px-[2%] py-16 flex flex-col gap-10">
         
-        {/* Metrics Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {product.metrics.map((m) => (
-            <div key={m.label} className="p-6 rounded-3xl glassy-card border border-slate-800/80 flex flex-col">
-              <span className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">{m.label}</span>
-              <span className="text-3xl sm:text-4xl font-bold text-white mb-1.5" style={{ color: product.accent }}>
-                {m.val}
-              </span>
-              <span className="text-xs text-slate-400 font-light">{m.sub}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Overview & Architecture Deep-Dive */}
+        {/* Overview, Problem Solved, Requirements & Functionality */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 flex flex-col gap-6">
+            
+            {/* Overview & Problem Statement */}
             <div className="p-8 sm:p-10 rounded-[32px] glassy-card border border-slate-800/80">
               <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: product.accent }} />
-                Executive Overview
+                Product Overview & Purpose
               </h2>
               <p className="text-slate-300 font-light leading-relaxed mb-6">
                 {product.overview}
               </p>
-              <h3 className="text-lg font-bold text-white mb-3">Core Technical Architecture</h3>
+              
+              <h3 className="text-lg font-bold text-white mb-3">Industry Problem Solved</h3>
               <p className="text-slate-300 font-light leading-relaxed">
                 {product.architecture}
               </p>
             </div>
 
-            {/* Key Capabilities */}
+            {/* Core Functionality & Key Capabilities */}
             <div className="p-8 sm:p-10 rounded-[32px] glassy-card border border-slate-800/80">
-              <h2 className="text-xl font-bold text-white mb-6">Key Engineering Capabilities</h2>
+              <h2 className="text-xl font-bold text-white mb-6">Core Functionality & Key Features</h2>
               <div className="flex flex-col gap-4">
                 {product.features.map((feat, idx) => (
                   <div key={idx} className="flex items-start gap-3">

@@ -135,20 +135,8 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Main Project Details */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-[2%] py-16 flex flex-col gap-12">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-[2%] py-16 flex flex-col gap-10">
         
-        {/* Metrics Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {project.metrics.map(m => (
-            <div key={m.label} className="p-6 rounded-3xl glassy-card border border-slate-800/80 flex flex-col">
-              <span className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">{m.label}</span>
-              <span className="text-3xl sm:text-4xl font-bold text-white mb-1" style={{ color: project.accent }}>
-                {m.val}
-              </span>
-            </div>
-          ))}
-        </div>
-
         {/* Challenge & Solution Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 flex flex-col gap-8">

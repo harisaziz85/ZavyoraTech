@@ -180,25 +180,12 @@ export default function SaaSProductsSection() {
                 <p className="text-sm font-semibold text-[#00A7E1] mb-4">
                   {active.tagline}
                 </p>
+                {/* Problem & Functionality Description */}
                 <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed mb-6">
                   {active.description}
                 </p>
 
-                {/* 3 Live Metric Counters */}
-                <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 mb-6">
-                  {active.metrics.map((m, i) => (
-                    <div key={i} className="flex flex-col text-center">
-                      <span className="font-varino text-sm sm:text-base font-bold text-white tracking-wide">
-                        {m.val}
-                      </span>
-                      <span className="text-[10px] sm:text-[11px] text-slate-400 font-mono mt-0.5">
-                        {m.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Key Features Bullet List */}
+                {/* Key Functionality & Requirements */}
                 <div className="space-y-2.5 mb-6">
                   {active.features.map((feat, i) => (
                     <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
