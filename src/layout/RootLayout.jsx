@@ -50,7 +50,7 @@ export default function RootLayout() {
   }, [pathname]);
 
   return (
-    <div className="relative min-h-screen bg-[#030712] text-slate-100 flex flex-col justify-between overflow-x-hidden selection:bg-[#00A7E1] selection:text-black font-sans">
+    <div className="relative min-h-screen bg-[#030712] text-slate-100 flex flex-col justify-between overflow-x-clip selection:bg-[#00A7E1] selection:text-black font-sans">
       
       {/* Smooth Ambient Cyan & Indigo Glow Gradients (No Grid Lines) */}
       <div className="absolute top-[-5%] left-[15%] w-[700px] h-[700px] bg-gradient-to-br from-[#00A7E1]/12 to-cyan-500/0 rounded-full blur-[200px] pointer-events-none" />
