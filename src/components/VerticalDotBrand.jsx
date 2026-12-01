@@ -58,11 +58,12 @@ export default function VerticalDotBrand({ text = 'ZAVYORA TECH' }) {
       const oCtx = offscreen.getContext('2d');
       if (!oCtx) return;
 
-      // Fit text length within 90% of vertical height and thickness within 82% of column width
-      const maxTextLength = height * 0.9;
-      const maxTextThickness = width * 0.82;
+      // Fit text length within 92% of vertical height and allow cap-height (~72% of fontSize)
+      // to fill the tight column width closely with minimal left/right empty margin
+      const maxTextLength = height * 0.92;
+      const maxFontByWidth = Math.floor(width / 0.78);
 
-      let fontSize = Math.min(maxTextThickness, 118);
+      let fontSize = Math.min(maxFontByWidth, 118);
       oCtx.font = `900 ${fontSize}px Varino, 'Space Grotesk', sans-serif`;
       const measured = oCtx.measureText(text).width;
 
@@ -86,9 +87,9 @@ export default function VerticalDotBrand({ text = 'ZAVYORA TECH' }) {
       const data = imgData.data;
       particles = [];
 
-      // Tighter dot spacing on narrow mobile strips so letters stay ultra crisp
-      const gap = width < 85 ? 3 : width < 140 ? 4 : 5;
-      const dotRadius = width < 85 ? 1.3 : width < 140 ? 1.7 : 2.1;
+      // Keep dots crisp and same bold size across mobile, tablet & desktop
+      const gap = width < 68 ? 3 : width < 96 ? 4 : 5;
+      const dotRadius = width < 68 ? 1.35 : width < 96 ? 1.75 : 2.1;
 
       for (let y = 0; y < height; y += gap) {
         for (let x = 0; x < width; x += gap) {

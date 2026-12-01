@@ -113,7 +113,7 @@ export default function Footer() {
             </a>
             <div className="flex items-center gap-3 text-slate-300">
               <MapPin className="w-4 h-4 text-[#00A7E1] shrink-0" />
-              <span>Rehmat Plaza, Sargodha</span>
+              <span>Rehman Plaza, University Road, Sargodha</span>
             </div>
           </div>
 

@@ -182,16 +182,16 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* MAIN OVERLAY BODY: Left Vertical Dot Brand + Vertical Luminous Line + Right Menu Items with Icons */}
-            <div className="relative z-10 flex-1 w-full max-w-7xl mx-auto flex flex-row items-stretch min-h-0 px-2 sm:px-6 lg:px-10 py-4 sm:py-6">
+            {/* MAIN OVERLAY BODY: Compact Left Vertical Dot Brand + Vertical Luminous Line + Right Menu Items */}
+            <div className="relative z-10 flex-1 w-full max-w-7xl mx-auto flex flex-row items-stretch min-h-0 px-2 sm:px-5 lg:px-8 py-4 sm:py-6">
               
-              {/* 1. LEFT STRIP: Bigger Bottom-to-Top Dot-Animated "ZAVYORA" */}
-              <div className="w-[74px] sm:w-[120px] md:w-[156px] lg:w-[210px] shrink-0 h-full flex items-center justify-center">
+              {/* 1. LEFT STRIP: Tight-fit Bottom-to-Top Dot-Animated "ZAVYORA" (zero wasted left/right space) */}
+              <div className="w-[54px] sm:w-[76px] md:w-[92px] lg:w-[114px] shrink-0 h-full flex items-center justify-center">
                 <VerticalDotBrand text="ZAVYORA" />
               </div>
 
               {/* 2. MIDDLE VERTICAL LUMINOUS DIVIDER LINE */}
-              <div className="relative flex items-center justify-center px-3 sm:px-6 lg:px-10 shrink-0" aria-hidden="true">
+              <div className="relative flex items-center justify-center px-2 sm:px-4 lg:px-6 shrink-0" aria-hidden="true">
                 <motion.div
                   initial={prefersReducedMotion ? { scaleY: 1 } : { scaleY: 0 }}
                   animate={{ scaleY: 1 }}
@@ -203,9 +203,9 @@ export default function Navbar() {
                 </motion.div>
               </div>
 
-              {/* 3. RIGHT AREA: Single Column Minimal Menu List (Bottom Border Only, No Cards) */}
-              <div className="flex-1 min-w-0 h-full flex flex-col justify-between overflow-y-auto py-2 sm:py-4 pr-2 sm:pr-6">
-                <nav aria-label="Primary" className="my-auto w-full max-w-2xl">
+              {/* 3. RIGHT AREA: Single Column Minimal Menu List (Compact Sizes + Bottom Border Only) */}
+              <div className="flex-1 min-w-0 h-full flex flex-col justify-between overflow-y-auto py-2 sm:py-3 pr-2 sm:pr-4">
+                <nav aria-label="Primary" className="my-auto w-full max-w-xl">
                   <ul className="flex flex-col w-full">
                     {navItems.map((item, idx) => {
                       const isActive = location.pathname === item.path;
@@ -214,11 +214,11 @@ export default function Navbar() {
                       return (
                         <motion.li
                           key={item.path}
-                          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 24 }}
+                          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{
-                            duration: 0.35,
-                            delay: prefersReducedMotion ? 0 : 0.05 + idx * 0.04,
+                            duration: 0.32,
+                            delay: prefersReducedMotion ? 0 : 0.04 + idx * 0.035,
                             ease: [0.16, 1, 0.3, 1],
                           }}
                           className="w-full"
@@ -227,7 +227,7 @@ export default function Navbar() {
                             to={item.path}
                             onClick={handleClose}
                             aria-current={isActive ? 'page' : undefined}
-                            className={`group relative flex items-center justify-between gap-3 sm:gap-5 py-3.5 sm:py-4 lg:py-5 border-b transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] rounded-sm ${
+                            className={`group relative flex items-center justify-between gap-3 sm:gap-4 py-3 sm:py-3.5 lg:py-4 border-b transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] rounded-sm ${
                               isActive
                                 ? 'border-[#00E5FF]'
                                 : 'border-slate-800/90 hover:border-[#00A7E1]/70'
@@ -241,9 +241,9 @@ export default function Navbar() {
                               />
                             )}
 
-                            <div className="flex items-center gap-3.5 sm:gap-5 min-w-0">
+                            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                               <IconComp
-                                className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 transition-all duration-300 ${
+                                className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-all duration-300 ${
                                   isActive
                                     ? 'text-[#00E5FF]'
                                     : 'text-slate-400 group-hover:text-[#00E5FF] group-hover:scale-110'
@@ -252,7 +252,7 @@ export default function Navbar() {
                               />
 
                               <span
-                                className={`font-varino text-base sm:text-xl lg:text-2xl xl:text-3xl tracking-wide truncate transition-all duration-300 ${
+                                className={`font-varino text-sm sm:text-base lg:text-lg xl:text-xl tracking-wide truncate transition-all duration-300 ${
                                   isActive
                                     ? 'text-white translate-x-1'
                                     : 'text-slate-300 group-hover:text-white group-hover:translate-x-1.5'
@@ -262,14 +262,14 @@ export default function Navbar() {
                               </span>
                             </div>
 
-                            <div className="flex items-center gap-3 shrink-0">
-                              <span className={`font-mono text-[11px] sm:text-xs transition-colors ${
+                            <div className="flex items-center gap-2.5 shrink-0">
+                              <span className={`font-mono text-[10px] sm:text-[11px] transition-colors ${
                                 isActive ? 'text-[#00E5FF] font-bold' : 'text-slate-600 group-hover:text-[#00A7E1]'
                               }`}>
                                 0{idx + 1}
                               </span>
                               <ArrowRight
-                                className={`w-4 h-4 sm:w-5 sm:h-5 transition-all duration-300 ${
+                                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-all duration-300 ${
                                   isActive
                                     ? 'text-[#00E5FF] translate-x-0.5'
                                     : 'text-slate-600 group-hover:text-[#00E5FF] group-hover:translate-x-1'

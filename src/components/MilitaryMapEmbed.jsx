@@ -379,7 +379,7 @@ export default function MilitaryMapEmbed() {
             </div>
 
             <a
-              href="https://maps.google.com/?q=Rehmat+Plaza+University+Road+Sargodha"
+              href="https://maps.google.com/?q=Rehman+Plaza+University+Road+Sargodha"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2 px-3 rounded-lg bg-[#00A7E1]/20 hover:bg-[#00A7E1]/30 border border-[#00A7E1]/60 text-xs text-[#00E5FF] font-mono font-semibold flex items-center justify-center gap-1.5 transition-colors"
@@ -411,7 +411,7 @@ export default function MilitaryMapEmbed() {
         </div>
 
         <a
-          href="https://maps.google.com/?q=Rehmat+Plaza+University+Road+Sargodha"
+          href="https://maps.google.com/?q=Rehman+Plaza+University+Road+Sargodha"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-[#00A7E1] hover:text-[#00E5FF] transition-colors"
