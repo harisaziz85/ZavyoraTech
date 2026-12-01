@@ -58,18 +58,18 @@ export default function VerticalDotBrand({ text = 'ZAVYORA TECH' }) {
       const oCtx = offscreen.getContext('2d');
       if (!oCtx) return;
 
-      // Fit text length within 86% of vertical height and thickness within 68% of column width
-      const maxTextLength = height * 0.86;
-      const maxTextThickness = width * 0.68;
+      // Fit text length within 90% of vertical height and thickness within 82% of column width
+      const maxTextLength = height * 0.9;
+      const maxTextThickness = width * 0.82;
 
-      let fontSize = Math.min(maxTextThickness, 76);
+      let fontSize = Math.min(maxTextThickness, 118);
       oCtx.font = `900 ${fontSize}px Varino, 'Space Grotesk', sans-serif`;
       const measured = oCtx.measureText(text).width;
 
       if (measured > maxTextLength) {
         fontSize = Math.floor(fontSize * (maxTextLength / measured));
       }
-      fontSize = Math.max(fontSize, 18);
+      fontSize = Math.max(fontSize, 26);
 
       oCtx.save();
       oCtx.translate(width / 2, height / 2);
@@ -87,8 +87,8 @@ export default function VerticalDotBrand({ text = 'ZAVYORA TECH' }) {
       particles = [];
 
       // Tighter dot spacing on narrow mobile strips so letters stay ultra crisp
-      const gap = width < 85 ? 3 : width < 130 ? 4 : 5;
-      const dotRadius = width < 85 ? 1.15 : width < 130 ? 1.55 : 1.95;
+      const gap = width < 85 ? 3 : width < 140 ? 4 : 5;
+      const dotRadius = width < 85 ? 1.3 : width < 140 ? 1.7 : 2.1;
 
       for (let y = 0; y < height; y += gap) {
         for (let x = 0; x < width; x += gap) {
