@@ -196,21 +196,22 @@ export default function Footer() {
             </div>
           ) : (
             <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2.5">
-              <div className="relative">
+              <div className="relative flex items-center">
+                <Mail className="w-4 h-4 text-[#00A7E1] absolute left-3.5 pointer-events-none" aria-hidden="true" />
                 <input
                   type="email"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="your.email@company.com"
                   required
-                  className="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#00A7E1] transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#00A7E1] transition-all"
                 />
               </div>
               <button
                 type="submit"
                 className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00A7E1] to-[#00E5FF] hover:opacity-95 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#00A7E1]/20"
               >
-                <Send className="w-4 h-4" />
+                <Mail className="w-4 h-4" aria-hidden="true" />
                 <span>Subscribe</span>
               </button>
             </form>
