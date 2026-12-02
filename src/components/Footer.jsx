@@ -11,12 +11,37 @@ import Logo from './Logo';
 export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [subscribeMsg, setSubscribeMsg] = useState('');
+  const [subscribeError, setSubscribeError] = useState('');
 
-  const handleNewsletterSubmit = (e) => {
+  const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
-    if (newsletterEmail) {
+    if (!newsletterEmail.trim() || submitting) return;
+
+    setSubmitting(true);
+    setSubscribeError('');
+
+    try {
+      const response = await fetch('/api/subscribe.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: newsletterEmail.trim() }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.error || 'Subscription failed. Please try again.');
+      }
+
+      setSubscribeMsg(data.message || 'Thank you for subscribing!');
       setSubscribed(true);
       setNewsletterEmail('');
+    } catch (err) {
+      setSubscribeError(err?.message || 'Could not subscribe right now. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -192,7 +217,7 @@ export default function Footer() {
           {subscribed ? (
             <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-mono flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Thank you for subscribing!</span>
+              <span>{subscribeMsg || 'Thank you for subscribing!'}</span>
             </div>
           ) : (
             <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2.5">
@@ -207,12 +232,18 @@ export default function Footer() {
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#00A7E1] transition-all"
                 />
               </div>
+              {subscribeError && (
+                <p role="alert" className="text-xs text-rose-400">
+                  {subscribeError}
+                </p>
+              )}
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00A7E1] to-[#00E5FF] hover:opacity-95 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#00A7E1]/20"
+                disabled={submitting}
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00A7E1] to-[#00E5FF] hover:opacity-95 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#00A7E1]/20 disabled:opacity-60"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
-                <span>Subscribe</span>
+                <span>{submitting ? 'Subscribing...' : 'Subscribe'}</span>
               </button>
             </form>
           )}

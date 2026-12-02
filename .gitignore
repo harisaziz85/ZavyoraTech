@@ -25,3 +25,9 @@ dist-ssr
 
 # Deployment archives
 hostinger_deploy.zip
+zavyoratech-build.zip
+
+# Backend secrets & stored leads/subscribers
+backend/api/config.php
+backend/api/data/*.json
+

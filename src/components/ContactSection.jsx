@@ -29,6 +29,7 @@ export default function ContactSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const services = [
     'Web Development',
@@ -46,13 +47,30 @@ export default function ContactSection() {
     '$60k+'
   ];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError('');
+
+    try {
+      const response = await fetch('/api/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.error || 'Could not send your message. Please try again or email info@zavyoratech.com.');
+      }
+
       setSubmitted(true);
-    }, 1000);
+    } catch (err) {
+      setSubmitError(err?.message || 'Network error. Please try again or email info@zavyoratech.com.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -272,16 +290,25 @@ export default function ContactSection() {
                   />
                 </div>
 
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs sm:text-sm"
+                  >
+                    {submitError}
+                  </div>
+                )}
+
                 {/* Submit Action */}
                 <motion.button
                   type="submit"
                   disabled={isSubmitting}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 rounded-xl glassy-btn-primary text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-xl shadow-[#00A7E1]/25 transition-all mt-2"
+                  className="w-full py-4 rounded-xl glassy-btn-primary text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-xl shadow-[#00A7E1]/25 transition-all mt-2 disabled:opacity-60"
                 >
                   <span className="relative z-10">
-                    {isSubmitting ? 'Transmitting Details...' : 'Request Architectural Discovery'}
+                    {isSubmitting ? 'Sending Inquiry...' : 'Request Architectural Discovery'}
                   </span>
                   <Send className="w-4 h-4 relative z-10" />
                 </motion.button>
