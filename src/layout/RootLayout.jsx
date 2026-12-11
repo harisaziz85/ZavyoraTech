@@ -40,13 +40,35 @@ export default function RootLayout() {
     };
   }, []);
 
-  // Smoothly or immediately reset scroll to top when route changes
+  // Reset scroll and synchronize document title + canonical URL on route changes
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo(0, 0);
     }
+
+    const titles = {
+      '/': 'Zavyora Tech — Software Engineering, AI & Cloud Architecture Studio',
+      '/about': 'About Us — Zavyora Tech',
+      '/services': 'Services & Capabilities — Zavyora Tech',
+      '/projects': 'Work & Proprietary SaaS Products — Zavyora Tech',
+      '/blogs': 'Engineering Blogs & Insights — Zavyora Tech',
+      '/faqs': 'Frequently Asked Questions — Zavyora Tech',
+      '/contact': 'Contact Us — Zavyora Tech',
+      '/privacy-policy': 'Privacy Policy — Zavyora Tech',
+      '/terms-and-conditions': 'Terms & Conditions — Zavyora Tech',
+    };
+    document.title = titles[pathname] || 'Zavyora Tech — Software Engineering Studio';
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    canonical.setAttribute('href', `https://zavyoratech.com${cleanPath}`);
   }, [pathname]);
 
   return (

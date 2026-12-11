@@ -220,11 +220,18 @@ export default function Footer() {
               <span>{subscribeMsg || 'Thank you for subscribing!'}</span>
             </div>
           ) : (
-            <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2.5">
+            <form
+              onSubmit={handleNewsletterSubmit}
+              toolname="subscribe_newsletter"
+              tooldescription="Subscribe an email address to the Zavyora Tech engineering and AI newsletter."
+              className="flex flex-col gap-2.5"
+            >
               <div className="relative flex items-center">
                 <Mail className="w-4 h-4 text-[#00A7E1] absolute left-3.5 pointer-events-none" aria-hidden="true" />
                 <input
                   type="email"
+                  name="email"
+                  aria-label="Email address for newsletter subscription"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="your.email@company.com"

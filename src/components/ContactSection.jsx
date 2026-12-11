@@ -209,16 +209,23 @@ export default function ContactSection() {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <form
+                onSubmit={handleSubmit}
+                toolname="submit_project_inquiry"
+                tooldescription="Submit a software development project inquiry to Zavyora Tech and receive an architectural review within 24 hours."
+                className="flex flex-col gap-6"
+              >
                 
                 {/* 1. Name & Email Inputs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <label htmlFor="contact-name" className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                       <User className="w-3.5 h-3.5 text-[#00A7E1]" />
                       <span>Full Name *</span>
                     </label>
                     <input
+                      id="contact-name"
+                      name="name"
                       type="text"
                       required
                       placeholder="e.g. Alex Vance"
@@ -229,11 +236,13 @@ export default function ContactSection() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <label htmlFor="contact-email" className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                       <Mail className="w-3.5 h-3.5 text-[#00A7E1]" />
                       <span>Work Email *</span>
                     </label>
                     <input
+                      id="contact-email"
+                      name="email"
                       type="email"
                       required
                       placeholder="alex@company.com"
@@ -247,11 +256,13 @@ export default function ContactSection() {
                 {/* 2. Company & Phone Inputs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <label htmlFor="contact-company" className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                       <Building2 className="w-3.5 h-3.5 text-[#00A7E1]" />
                       <span>Company / Organization</span>
                     </label>
                     <input
+                      id="contact-company"
+                      name="company"
                       type="text"
                       placeholder="e.g. Acme Corp"
                       value={formData.company}
@@ -261,11 +272,13 @@ export default function ContactSection() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <label htmlFor="contact-phone" className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                       <Phone className="w-3.5 h-3.5 text-[#00A7E1]" />
                       <span>Phone Number</span>
                     </label>
                     <input
+                      id="contact-phone"
+                      name="phone"
                       type="tel"
                       placeholder="+1 (555) 000-0000"
                       value={formData.phone}
@@ -277,10 +290,12 @@ export default function ContactSection() {
 
                 {/* Project Description */}
                 <div className="flex flex-col gap-2">
-                  <label className="text-xs font-mono uppercase tracking-wider text-slate-300">
-                    Project Brief & Goals *
+                  <label htmlFor="contact-message" className="text-xs font-mono uppercase tracking-wider text-slate-300">
+                    Project Brief &amp; Goals *
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
                     rows={4}
                     placeholder="Tell us about your project scope, target timeline, technical requirements, or business goals..."

@@ -82,11 +82,11 @@ export default function WelcomeAudio() {
 
           // Resume context if suspended by browser
           if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
+            audioCtx.resume().catch(() => {});
           }
 
           source.start(0);
-          sessionStorage.setItem('zavyora_welcome_played', 'true');
+          try { sessionStorage.setItem('zavyora_welcome_played', 'true'); } catch {}
           setIsPlaying(true);
           setShowNotification(true);
 
@@ -95,45 +95,53 @@ export default function WelcomeAudio() {
             setTimeout(() => setShowNotification(false), 2500);
           };
         })
-        .catch(err => {
-          console.warn('Web Audio auto-tune error, running standard audio:', err);
+        .catch(() => {
           fallbackStandardAudio();
         });
 
-    } catch (e) {
+    } catch {
       fallbackStandardAudio();
     }
   };
 
   const fallbackStandardAudio = () => {
-    const audio = new Audio('/assets/welcome.mp3');
-    audio.volume = 0.95;
-    audio.play()
-      .then(() => {
-        sessionStorage.setItem('zavyora_welcome_played', 'true');
-        setIsPlaying(true);
-        setShowNotification(true);
-        audio.onended = () => {
-          setIsPlaying(false);
-          setTimeout(() => setShowNotification(false), 2500);
-        };
-      })
-      .catch(() => {
-        // Unlock on first pointer/tap
-        const unlock = () => {
-          if (sessionStorage.getItem('zavyora_welcome_played')) return;
-          audio.play();
-          sessionStorage.setItem('zavyora_welcome_played', 'true');
-          setIsPlaying(true);
-          setShowNotification(true);
-          window.removeEventListener('pointerdown', unlock);
-          window.removeEventListener('click', unlock);
-          window.removeEventListener('keydown', unlock);
-        };
-        window.addEventListener('pointerdown', unlock, { once: true });
-        window.addEventListener('click', unlock, { once: true });
-        window.addEventListener('keydown', unlock, { once: true });
-      });
+    try {
+      const audio = new Audio('/assets/welcome.mp3');
+      audio.volume = 0.95;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            try { sessionStorage.setItem('zavyora_welcome_played', 'true'); } catch {}
+            setIsPlaying(true);
+            setShowNotification(true);
+            audio.onended = () => {
+              setIsPlaying(false);
+              setTimeout(() => setShowNotification(false), 2500);
+            };
+          })
+          .catch(() => {
+            // Unlock silently on first pointer/tap
+            const unlock = () => {
+              try {
+                if (sessionStorage.getItem('zavyora_welcome_played')) return;
+                sessionStorage.setItem('zavyora_welcome_played', 'true');
+              } catch {}
+              audio.play().catch(() => {});
+              setIsPlaying(true);
+              setShowNotification(true);
+              window.removeEventListener('pointerdown', unlock);
+              window.removeEventListener('click', unlock);
+              window.removeEventListener('keydown', unlock);
+            };
+            window.addEventListener('pointerdown', unlock, { once: true });
+            window.addEventListener('click', unlock, { once: true });
+            window.addEventListener('keydown', unlock, { once: true });
+          });
+      }
+    } catch {
+      // Audio playback unavailable in current environment
+    }
   };
 
   useEffect(() => {

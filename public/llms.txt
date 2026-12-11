@@ -1,0 +1,41 @@
+# Zavyora Tech
+
+> Zavyora Tech is a full-stack software engineering, artificial intelligence, and cloud architecture studio headquartered at Rehman Plaza, University Road, Sargodha, Pakistan, serving startups and enterprises worldwide. We build Next.js and React web platforms, Flutter and React Native mobile apps, multi-agent AI & RAG pipelines, UI/UX design systems, technical SEO growth engines, and proprietary B2B SaaS products with 100% client IP ownership.
+
+## Core Pages
+
+- [Home](https://zavyoratech.com/): Overview of Zavyora Tech's software studio, core services, proprietary SaaS ecosystem, featured projects, and engineering stack.
+- [About Us](https://zavyoratech.com/about): Studio background, track record (150+ projects completed, 98% client satisfaction, 15+ countries served), delivery workflow, and client testimonials.
+- [Services](https://zavyoratech.com/services): Detailed capabilities across Web Development, App Development, Artificial Intelligence (AI), UI/UX Design, Digital Marketing & SEO, and SaaS Design & Labs.
+- [Work & Products](https://zavyoratech.com/projects): Portfolio of client engineering projects and in-house enterprise SaaS platforms.
+- [Engineering Blogs](https://zavyoratech.com/blogs): Technical deep-dives on production multi-agent AI, Kubernetes zero-downtime failover, fintech ledgers, and WebAssembly rendering.
+- [FAQs](https://zavyoratech.com/faqs): Answers on engagement models, 100% IP and source code ownership, legacy modernization, Agile 2-week sprints, security, and 24/7 SLA support.
+- [Contact Us](https://zavyoratech.com/contact): Direct project discovery intake form, sales desk phone (+92 329 1525284), email (info@zavyoratech.com), and Sargodha HQ location.
+
+## Proprietary SaaS Products
+
+- [AetherFlow OS](https://zavyoratech.com/products/aetherflow): Multi-cloud Kubernetes orchestrator with automated AWS/GCP failover, zero-trust mTLS mesh, and blue-green canary rollouts.
+- [NeuraCortex AI](https://zavyoratech.com/products/neuracortex): Enterprise multi-agent cognitive automation platform with hybrid RAG vector pipelines and on-premise LLM deployment.
+- [VaultPay Ledger](https://zavyoratech.com/products/vaultpay): Immutable double-entry payment ledger and metered billing engine with multi-gateway routing and fraud detection.
+- [OmniSync Studio](https://zavyoratech.com/products/omnisync): Collaborative 60 FPS WebAssembly & WebGL architecture diagramming workspace with Terraform/Kubernetes export.
+
+## Featured Client Case Studies
+
+- [Aether Cloud Platform](https://zavyoratech.com/projects/1): Enterprise multi-cloud infrastructure and zero-trust security mesh built with Next.js, Go, Kubernetes, and GraphQL.
+- [NeuraFlow Agentic AI](https://zavyoratech.com/projects/2): Multi-agent reasoning workflow and custom RAG vector search built with PyTorch, FastAPI, Pinecone, and React.
+- [PulsePay FinTech Suite](https://zavyoratech.com/projects/3): Cross-platform biometric mobile payment suite built with Flutter, Node.js, Stripe, and Redis.
+
+## Legal & Policies
+
+- [Privacy Policy](https://zavyoratech.com/privacy-policy): Data collection, encryption, NDA confidentiality, and user privacy rights.
+- [Terms & Conditions](https://zavyoratech.com/terms-and-conditions): Engagement terms, intellectual property assignment, and service warranties.
+
+## Machine-Readable Endpoints & Contact
+
+- [Full LLM Documentation](https://zavyoratech.com/llms-full.txt): Complete plain-text reference of services, technologies, FAQs, and contact details.
+- [Sitemap](https://zavyoratech.com/sitemap.xml): XML sitemap of all indexable URLs.
+- [MCP Server Card](https://zavyoratech.com/.well-known/mcp/server-card.json): SEP-1649 Model Context Protocol server descriptor and capabilities.
+- [MCP Endpoint](https://zavyoratech.com/api/mcp.php): Streamable HTTP JSON-RPC 2.0 MCP server for querying Zavyora Tech services, products, projects, and submitting project inquiries.
+- Email: info@zavyoratech.com
+- Phone: +92 329 1525284
+- Headquarters: Rehman Plaza, University Road, Sargodha, Punjab, Pakistan

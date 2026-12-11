@@ -1,0 +1,71 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card/sep-1649.json",
+  "name": "zavyoratech-mcp",
+  "version": "1.0.0",
+  "title": "Zavyora Tech MCP Server",
+  "description": "Official Model Context Protocol (MCP) server for Zavyora Tech — query software engineering services, proprietary SaaS products, featured client case studies, company contact details, or submit a project inquiry directly.",
+  "protocolVersion": "2025-06-18",
+  "endpoint": "https://zavyoratech.com/api/mcp.php",
+  "url": "https://zavyoratech.com/api/mcp.php",
+  "homepage": "https://zavyoratech.com/",
+  "documentation": "https://zavyoratech.com/llms.txt",
+  "serverInfo": {
+    "name": "zavyoratech-mcp",
+    "version": "1.0.0",
+    "title": "Zavyora Tech MCP Server"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://zavyoratech.com/api/mcp.php"
+  },
+  "authentication": {
+    "required": false,
+    "type": "none"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_company_info",
+      "description": "Get verified Zavyora Tech studio details, headquarters address, direct contact email and phone, track record, and key URLs."
+    },
+    {
+      "name": "list_services",
+      "description": "List Zavyora Tech's software engineering services (Web Development, Mobile Apps, Artificial Intelligence, UI/UX Design, Digital Marketing, SaaS Engineering)."
+    },
+    {
+      "name": "list_products_and_projects",
+      "description": "List Zavyora Tech's proprietary SaaS products and featured enterprise client projects with detail links and tech stacks."
+    },
+    {
+      "name": "submit_project_inquiry",
+      "description": "Submit a software development project inquiry to Zavyora Tech on behalf of a user."
+    },
+    {
+      "name": "subscribe_newsletter",
+      "description": "Subscribe an email address to the Zavyora Tech engineering newsletter."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://zavyoratech.com/llms.txt",
+      "name": "Zavyora Tech LLM Summary",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://zavyoratech.com/llms-full.txt",
+      "name": "Zavyora Tech Full Documentation",
+      "mimeType": "text/plain"
+    }
+  ]
+}

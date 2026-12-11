@@ -1,10 +1,52 @@
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Ensure proper MIME types for machine-readable agent endpoints
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType text/markdown .md
+  AddType application/json .json
+  AddType application/xml .xml
+</IfModule>
+
+# RFC 8288 Link headers advertising llms.txt, Markdown alternate, sitemap, and MCP Server Card
+<IfModule mod_headers.c>
+  Header always append Link "<https://zavyoratech.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  Header always append Link "<https://zavyoratech.com/api/markdown.php>; rel=\"alternate\"; type=\"text/markdown\""
+  Header always append Link "<https://zavyoratech.com/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  Header always append Link "<https://zavyoratech.com/.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+  Header always merge Vary "Accept"
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # 1. Never rewrite API, well-known discovery files, or static assets
   RewriteRule ^api/ - [L]
-  RewriteRule ^index\.html$ - [L]
+  RewriteRule ^\.well-known/ - [L]
+  RewriteRule ^assets/ - [L]
+
+  # 2. Content Negotiation: serve Markdown when an agent requests Accept: text/markdown
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /api/markdown.php?path= [L,QSA]
+
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule ^(.*)$ /api/markdown.php?path=$1 [L,QSA]
+
+  # 3. Serve existing static files directly (robots.txt, sitemap.xml, llms.txt, 404.html, etc.)
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # 4. Rewrite ONLY real application routes to index.html (HTTP 200)
+  RewriteRule ^$ /index.html [L]
+  RewriteRule ^(about|services|projects|blogs|faqs|contact|privacy-policy|terms-and-conditions)/?$ /index.html [L]
+  RewriteRule ^projects/[0-9]+/?$ /index.html [L]
+  RewriteRule ^products/[a-zA-Z0-9-]+/?$ /index.html [L]
+  RewriteRule ^blogs/[a-zA-Z0-9-]+/?$ /index.html [L]
+
+  # 5. Return a REAL HTTP 404 status for any non-existent URL (never soft-404 with HTTP 200)
+  RewriteRule ^ - [R=404,L]
 </IfModule>

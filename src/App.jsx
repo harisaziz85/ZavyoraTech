@@ -15,6 +15,7 @@ import TermsConditionsPage from './pages/TermsConditionsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 /**
  * App Component
@@ -37,7 +38,7 @@ export default function App() {
           <Route path="contact" element={<ContactPage />} />
           <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="terms-and-conditions" element={<TermsConditionsPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
