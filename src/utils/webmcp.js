@@ -8,6 +8,10 @@ let webMcpRegistered = false;
 
 export function registerZavyoraWebMcpTools() {
   if (webMcpRegistered || typeof navigator === 'undefined') return;
+  if (typeof window !== 'undefined' && window.__zavyoraWebMcpRegistered) {
+    webMcpRegistered = true;
+    return;
+  }
 
   const modelContext = navigator.modelContext;
   if (!modelContext) return;

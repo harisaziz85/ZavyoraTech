@@ -388,6 +388,118 @@
         </footer>
       </div>
     </div>
+    <!-- Synchronous 0ms WebMCP tool registration on page load for in-browser AI agents -->
+    <script>
+      (function () {
+        if (window.__zavyoraWebMcpRegistered) return;
+        var mc = typeof navigator !== 'undefined' && navigator.modelContext;
+        if (!mc) return;
+        var tools = [
+          {
+            name: 'get_company_info',
+            description: 'Get verified Zavyora Tech studio details, Sargodha HQ address, direct contact email and phone, track record, and key page URLs.',
+            inputSchema: { type: 'object', properties: {} },
+            execute: async function () {
+              return {
+                name: 'Zavyora Tech',
+                website: 'https://zavyoratech.com',
+                email: 'info@zavyoratech.com',
+                phone: '+92 329 1525284',
+                address: 'Rehman Plaza, University Road, Sargodha, Punjab, Pakistan',
+                stats: { projectsCompleted: '150+', clientSatisfaction: '98%', countriesServed: '15+', retentionRate: '99.8%' }
+              };
+            }
+          },
+          {
+            name: 'list_services',
+            description: 'List Zavyora Tech software engineering services (Web Development, App Development, Artificial Intelligence, UI/UX Design, Digital Marketing & SEO, SaaS Design & Labs).',
+            inputSchema: {
+              type: 'object',
+              properties: { query: { type: 'string', description: 'Optional keyword to filter services.' } }
+            },
+            execute: async function (input) {
+              var list = [
+                { id: 'web-dev', name: 'Web Development', stack: ['Next.js', 'React', 'Node.js', 'Go', 'PostgreSQL'] },
+                { id: 'app-dev', name: 'App Development', stack: ['Flutter', 'React Native', 'iOS', 'Android'] },
+                { id: 'ai', name: 'Artificial Intelligence (AI)', stack: ['Python', 'PyTorch', 'FastAPI', 'Pinecone', 'LangGraph'] },
+                { id: 'uiux', name: 'UI/UX Design', stack: ['Figma', 'Design Systems', 'Prototyping'] },
+                { id: 'marketing', name: 'Digital Marketing & SEO', stack: ['Technical SEO', 'GEO', 'CRO'] },
+                { id: 'saas', name: 'SaaS Design & Labs', stack: ['Multi-Tenant Cloud', 'Stripe Billing', 'Kubernetes'] }
+              ];
+              var q = String((input && input.query) || '').trim().toLowerCase();
+              return { services: q ? list.filter(function (s) { return JSON.stringify(s).toLowerCase().indexOf(q) !== -1; }) : list };
+            }
+          },
+          {
+            name: 'list_products_and_projects',
+            description: 'List Zavyora Tech proprietary SaaS products and featured client case studies with URLs.',
+            inputSchema: { type: 'object', properties: {} },
+            execute: async function () {
+              return {
+                saasProducts: [
+                  { id: 'aetherflow', name: 'AetherFlow OS', url: 'https://zavyoratech.com/products/aetherflow' },
+                  { id: 'neuracortex', name: 'NeuraCortex AI', url: 'https://zavyoratech.com/products/neuracortex' },
+                  { id: 'vaultpay', name: 'VaultPay Ledger', url: 'https://zavyoratech.com/products/vaultpay' },
+                  { id: 'omnisync', name: 'OmniSync Studio', url: 'https://zavyoratech.com/products/omnisync' }
+                ],
+                featuredProjects: [
+                  { id: 1, title: 'Aether Cloud Platform', url: 'https://zavyoratech.com/projects/1' },
+                  { id: 2, title: 'NeuraFlow Agentic AI', url: 'https://zavyoratech.com/projects/2' },
+                  { id: 3, title: 'PulsePay FinTech Suite', url: 'https://zavyoratech.com/projects/3' }
+                ]
+              };
+            }
+          },
+          {
+            name: 'submit_project_inquiry',
+            description: 'Submit a software development project inquiry directly to Zavyora Tech for an architectural review within 24 hours.',
+            inputSchema: {
+              type: 'object',
+              required: ['name', 'email', 'message'],
+              properties: {
+                name: { type: 'string', description: 'Client full name' },
+                email: { type: 'string', format: 'email', description: 'Client work email' },
+                message: { type: 'string', description: 'Project brief and goals' },
+                company: { type: 'string', description: 'Optional company name' },
+                phone: { type: 'string', description: 'Optional phone number' }
+              }
+            },
+            execute: async function (input) {
+              var res = await fetch('/api/contact.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(input || {})
+              });
+              return await res.json();
+            }
+          },
+          {
+            name: 'subscribe_newsletter',
+            description: 'Subscribe an email address to the Zavyora Tech engineering and AI newsletter.',
+            inputSchema: {
+              type: 'object',
+              required: ['email'],
+              properties: { email: { type: 'string', format: 'email', description: 'Email address' } }
+            },
+            execute: async function (input) {
+              var res = await fetch('/api/subscribe.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: (input && input.email) || '' })
+              });
+              return await res.json();
+            }
+          }
+        ];
+        if (typeof mc.registerTool === 'function') {
+          window.__zavyoraWebMcpRegistered = true;
+          tools.forEach(function (t) { try { mc.registerTool(t); } catch (e) {} });
+        } else if (typeof mc.provideContext === 'function') {
+          window.__zavyoraWebMcpRegistered = true;
+          try { mc.provideContext({ tools: tools }); } catch (e) {}
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
