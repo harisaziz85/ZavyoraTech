@@ -3,25 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030712" />
     <title>Zavyora Tech — Software Engineering, AI &amp; Cloud Architecture Studio</title>
     <meta name="description" content="Zavyora Tech is a full-stack software engineering, artificial intelligence, and cloud architecture studio in Sargodha, Pakistan serving global clients with Next.js web platforms, Flutter apps, multi-agent AI, and custom SaaS." />
+    <meta name="keywords" content="Zavyora Tech, software house Sargodha, software engineering Pakistan, Next.js development agency, Flutter app development, multi-agent AI development, custom SaaS development, cloud architecture, UI UX design studio" />
+    <meta name="author" content="Zavyora Tech" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://zavyoratech.com/" />
     <link rel="alternate" type="text/markdown" href="https://zavyoratech.com/llms.txt" title="Zavyora Tech LLM Summary" />
     <link rel="sitemap" type="application/xml" href="https://zavyoratech.com/sitemap.xml" />
 
-    <!-- Open Graph / Social Metadata -->
+    <!-- Open Graph / Social SEO Metadata -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Zavyora Tech" />
     <meta property="og:url" content="https://zavyoratech.com/" />
     <meta property="og:title" content="Zavyora Tech — Software Engineering, AI &amp; Cloud Architecture Studio" />
     <meta property="og:description" content="Enterprise web development, cross-platform mobile apps, multi-agent AI pipelines, UI/UX design systems, and custom B2B SaaS engineering with 100% client IP ownership." />
     <meta property="og:image" content="https://zavyoratech.com/assets/brand_og.png" />
+    <meta property="og:image:alt" content="Zavyora Tech — Software Engineering, AI &amp; Cloud Architecture Studio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Zavyora Tech — Software Engineering, AI &amp; Cloud Architecture Studio" />
     <meta name="twitter:description" content="Full-stack web platforms, native mobile apps, custom AI agents, and cloud SaaS architecture crafted by Zavyora Tech." />
     <meta name="twitter:image" content="https://zavyoratech.com/assets/brand_og.png" />
+
+    <!-- Prevent unstyled flash of non-JS crawler shell in JS-enabled browsers before React & LoadingScreen mount -->
+    <script>document.documentElement.classList.add('js-boot');</script>
+    <style>
+      .js-boot #root > .static-seo-shell {
+        position: fixed;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+    </style>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,6 +66,7 @@
             "email": "info@zavyoratech.com",
             "telephone": "+92-329-1525284",
             "priceRange": "$$",
+            "areaServed": ["Worldwide", "United States", "United Kingdom", "European Union", "United Arab Emirates", "Pakistan"],
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Rehman Plaza, University Road",
@@ -61,6 +80,14 @@
               "latitude": 32.0836,
               "longitude": 72.6711
             },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "09:00",
+                "closes": "19:00"
+              }
+            ],
             "contactPoint": [
               {
                 "@type": "ContactPoint",
@@ -167,7 +194,38 @@
             "name": "Zavyora Tech — Software Engineering, AI & Cloud Architecture Studio",
             "isPartOf": { "@id": "https://zavyoratech.com/#website" },
             "about": { "@id": "https://zavyoratech.com/#organization" },
+            "breadcrumb": { "@id": "https://zavyoratech.com/#breadcrumb" },
             "inLanguage": "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://zavyoratech.com/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://zavyoratech.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Services",
+                "item": "https://zavyoratech.com/services"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Work & Products",
+                "item": "https://zavyoratech.com/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Contact Us",
+                "item": "https://zavyoratech.com/contact"
+              }
+            ]
           },
           {
             "@type": "ItemList",
@@ -246,82 +304,89 @@
       }
     </script>
   </head>
-  <body class="bg-[#030712] text-slate-100 selection:bg-cyan-500 selection:text-black antialiased overflow-x-clip">
+  <body class="bg-[#02050e] text-slate-100 selection:bg-cyan-500 selection:text-black antialiased overflow-x-clip">
     <div id="root">
-      <!-- Pre-rendered semantic HTML for AI agents, search crawlers, and non-JS clients (replaced automatically when React mounts) -->
-      <header>
-        <nav aria-label="Primary">
-          <a href="/">Zavyora Tech</a>
-          <a href="/about">About</a>
-          <a href="/services">Services</a>
-          <a href="/projects">Work &amp; Products</a>
-          <a href="/blogs">Blogs</a>
-          <a href="/faqs">FAQs</a>
-          <a href="/contact">Contact Us</a>
-        </nav>
-      </header>
-      <main>
-        <section>
-          <h1>Zavyora Tech — Software Engineering, AI &amp; Cloud Architecture Studio</h1>
-          <p>Zavyora Tech architects resilient cloud ecosystems, custom multi-agent AI pipelines, Next.js web applications, cross-platform Flutter and React Native mobile apps, and B2B SaaS platforms for startups and enterprises worldwide.</p>
-          <p><a href="/contact">Start a Project</a> | <a href="/services">Explore Services</a></p>
-        </section>
-        <section>
-          <h2>About Zavyora Tech</h2>
-          <p>Headquartered at Rehman Plaza, University Road, Sargodha, Punjab, Pakistan, Zavyora Tech has delivered 150+ projects across 15+ countries with 98% client satisfaction and a 99.8% retention rate. Every engagement includes 100% client IP and source code ownership, 2-week Agile sprints, and strict NDA protection.</p>
-          <p><a href="/about">Learn more about Zavyora Tech</a></p>
-        </section>
-        <section>
-          <h2>Core Software Engineering Services</h2>
-          <ul>
-            <li><strong>Web Development:</strong> Next.js, React, Node.js, Go, GraphQL, PostgreSQL, and sub-second Core Web Vitals platforms.</li>
-            <li><strong>App Development:</strong> Flutter and React Native iOS &amp; Android apps with offline-first sync and biometrics.</li>
-            <li><strong>Artificial Intelligence (AI):</strong> Custom LLMs, production RAG vector pipelines, Pinecone, LangGraph, and multi-agent workflows.</li>
-            <li><strong>UI/UX Design:</strong> User research, wireframing, Figma design systems, and interactive prototypes.</li>
-            <li><strong>Digital Marketing &amp; SEO:</strong> Technical SEO, Generative Engine Optimization (GEO), and conversion rate optimization.</li>
-            <li><strong>SaaS Design &amp; Labs:</strong> Multi-tenant cloud isolation, Stripe metered billing, and enterprise workspace portals.</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Proprietary SaaS Products &amp; Featured Projects</h2>
-          <ul>
-            <li><a href="/products/aetherflow">AetherFlow OS</a> — Multi-cloud Kubernetes orchestrator with automated AWS/GCP failover and zero-trust mTLS mesh.</li>
-            <li><a href="/products/neuracortex">NeuraCortex AI</a> — Multi-agent cognitive automation engine with hybrid RAG vector pipelines.</li>
-            <li><a href="/products/vaultpay">VaultPay Ledger</a> — Distributed double-entry payment ledger and metered billing terminal.</li>
-            <li><a href="/products/omnisync">OmniSync Studio</a> — Real-time 60 FPS WebAssembly and WebGL architecture canvas.</li>
-            <li><a href="/projects/1">Aether Cloud Platform</a>, <a href="/projects/2">NeuraFlow Agentic AI</a>, and <a href="/projects/3">PulsePay FinTech Suite</a>.</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Frequently Asked Questions</h2>
-          <h3>What engagement models do you offer?</h3>
-          <p>We offer Dedicated Project Squads, Fixed-Scope Milestones, and Time &amp; Materials / Staff Augmentation. <a href="/faqs">Read all FAQs</a>.</p>
-          <h3>Who owns the source code and IP?</h3>
-          <p>Clients retain 100% ownership of all source code, designs, architecture blueprints, and cloud credentials upon handover.</p>
-        </section>
-        <section>
-          <h2>Contact Zavyora Tech</h2>
-          <p>Email: <a href="mailto:info@zavyoratech.com">info@zavyoratech.com</a></p>
-          <p>Phone: <a href="tel:+923291525284">+92 329 1525284</a></p>
-          <p>Headquarters: Rehman Plaza, University Road, Sargodha, Punjab, Pakistan</p>
-          <p><a href="/contact">Request an architectural review within 24 hours</a></p>
-        </section>
-      </main>
-      <footer>
-        <p>&copy; Zavyora Tech. All rights reserved.</p>
-        <nav aria-label="Footer">
-          <a href="/about">About</a>
-          <a href="/services">Services</a>
-          <a href="/projects">Projects</a>
-          <a href="/blogs">Blogs</a>
-          <a href="/faqs">FAQs</a>
-          <a href="/contact">Contact</a>
-          <a href="/privacy-policy">Privacy Policy</a>
-          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
-          <a href="/llms.txt">llms.txt</a>
-          <a href="/sitemap.xml">Sitemap</a>
-        </nav>
-      </footer>
+      <!-- Semantic pre-rendered HTML for non-JS crawlers & AI agents; hidden synchronously for JS browsers via .js-boot before first paint so users never see unstyled text -->
+      <div class="static-seo-shell">
+        <header>
+          <nav aria-label="Primary">
+            <a href="/">Zavyora Tech</a>
+            <a href="/about">About</a>
+            <a href="/services">Services</a>
+            <a href="/projects">Work &amp; Products</a>
+            <a href="/blogs">Blogs</a>
+            <a href="/faqs">FAQs</a>
+            <a href="/contact">Contact Us</a>
+          </nav>
+        </header>
+        <main>
+          <section>
+            <h1>Zavyora Tech — Software Engineering, AI &amp; Cloud Architecture Studio</h1>
+            <p>Zavyora Tech architects resilient cloud ecosystems, custom multi-agent AI pipelines, Next.js web applications, cross-platform Flutter and React Native mobile apps, and B2B SaaS platforms for startups and enterprises worldwide.</p>
+            <p><a href="/contact">Start a Project</a> | <a href="/services">Explore Services</a></p>
+          </section>
+          <section>
+            <h2>About Zavyora Tech</h2>
+            <p>Headquartered at Rehman Plaza, University Road, Sargodha, Punjab, Pakistan, Zavyora Tech has delivered 150+ projects across 15+ countries with 98% client satisfaction and a 99.8% retention rate. Every engagement includes 100% client IP and source code ownership, 2-week Agile sprints, and strict NDA protection.</p>
+            <p><a href="/about">Learn more about Zavyora Tech</a></p>
+          </section>
+          <section>
+            <h2>Core Software Engineering Services</h2>
+            <ul>
+              <li><strong>Web Development:</strong> Next.js, React, Node.js, Go, GraphQL, PostgreSQL, and sub-second Core Web Vitals platforms.</li>
+              <li><strong>App Development:</strong> Flutter and React Native iOS &amp; Android apps with offline-first sync and biometrics.</li>
+              <li><strong>Artificial Intelligence (AI):</strong> Custom LLMs, production RAG vector pipelines, Pinecone, LangGraph, and multi-agent workflows.</li>
+              <li><strong>UI/UX Design:</strong> User research, wireframing, Figma design systems, and interactive prototypes.</li>
+              <li><strong>Digital Marketing &amp; SEO:</strong> Technical SEO, Generative Engine Optimization (GEO), and conversion rate optimization.</li>
+              <li><strong>SaaS Design &amp; Labs:</strong> Multi-tenant cloud isolation, Stripe metered billing, and enterprise workspace portals.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Proprietary SaaS Products &amp; Featured Projects</h2>
+            <ul>
+              <li><a href="/products/aetherflow">AetherFlow OS</a> — Multi-cloud Kubernetes orchestrator with automated AWS/GCP failover and zero-trust mTLS mesh.</li>
+              <li><a href="/products/neuracortex">NeuraCortex AI</a> — Multi-agent cognitive automation engine with hybrid RAG vector pipelines.</li>
+              <li><a href="/products/vaultpay">VaultPay Ledger</a> — Distributed double-entry payment ledger and metered billing terminal.</li>
+              <li><a href="/products/omnisync">OmniSync Studio</a> — Real-time 60 FPS WebAssembly and WebGL architecture canvas.</li>
+              <li><a href="/projects/1">Aether Cloud Platform</a>, <a href="/projects/2">NeuraFlow Agentic AI</a>, and <a href="/projects/3">PulsePay FinTech Suite</a>.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Frequently Asked Questions</h2>
+            <h3>What engagement models do you offer?</h3>
+            <p>We offer Dedicated Project Squads, Fixed-Scope Milestones, and Time &amp; Materials / Staff Augmentation. <a href="/faqs">Read all FAQs</a>.</p>
+            <h3>Who owns the source code and IP?</h3>
+            <p>Clients retain 100% ownership of all source code, designs, architecture blueprints, and cloud credentials upon handover.</p>
+          </section>
+          <section>
+            <h2>Contact Zavyora Tech</h2>
+            <p>Email: <a href="mailto:info@zavyoratech.com">info@zavyoratech.com</a></p>
+            <p>Phone: <a href="tel:+923291525284">+92 329 1525284</a></p>
+            <p>Headquarters: Rehman Plaza, University Road, Sargodha, Punjab, Pakistan</p>
+            <form action="/api/contact.php" method="post" toolname="submit_project_inquiry" tooldescription="Submit a software development project inquiry to Zavyora Tech and receive an architectural review within 24 hours.">
+              <input type="text" name="name" placeholder="Full Name" required />
+              <input type="email" name="email" placeholder="Work Email" required />
+              <textarea name="message" placeholder="Project Brief" required></textarea>
+              <button type="submit">Send Inquiry</button>
+            </form>
+          </section>
+        </main>
+        <footer>
+          <p>&copy; Zavyora Tech. All rights reserved.</p>
+          <nav aria-label="Footer">
+            <a href="/about">About</a>
+            <a href="/services">Services</a>
+            <a href="/projects">Projects</a>
+            <a href="/blogs">Blogs</a>
+            <a href="/faqs">FAQs</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+            <a href="/llms.txt">llms.txt</a>
+            <a href="/sitemap.xml">Sitemap</a>
+          </nav>
+        </footer>
+      </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

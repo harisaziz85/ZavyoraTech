@@ -40,7 +40,7 @@ export default function RootLayout() {
     };
   }, []);
 
-  // Reset scroll and synchronize document title + canonical URL on route changes
+  // Reset scroll and synchronize full per-route SEO metadata (title, description, Open Graph, canonical)
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
@@ -48,18 +48,62 @@ export default function RootLayout() {
       window.scrollTo(0, 0);
     }
 
-    const titles = {
-      '/': 'Zavyora Tech — Software Engineering, AI & Cloud Architecture Studio',
-      '/about': 'About Us — Zavyora Tech',
-      '/services': 'Services & Capabilities — Zavyora Tech',
-      '/projects': 'Work & Proprietary SaaS Products — Zavyora Tech',
-      '/blogs': 'Engineering Blogs & Insights — Zavyora Tech',
-      '/faqs': 'Frequently Asked Questions — Zavyora Tech',
-      '/contact': 'Contact Us — Zavyora Tech',
-      '/privacy-policy': 'Privacy Policy — Zavyora Tech',
-      '/terms-and-conditions': 'Terms & Conditions — Zavyora Tech',
+    const metaByPath = {
+      '/': {
+        title: 'Zavyora Tech — Software Engineering, AI & Cloud Architecture Studio',
+        description: 'Zavyora Tech is a full-stack software engineering, artificial intelligence, and cloud architecture studio in Sargodha, Pakistan serving global clients with Next.js web platforms, Flutter apps, multi-agent AI, and custom SaaS.',
+      },
+      '/about': {
+        title: 'About Us — Zavyora Tech Software Studio',
+        description: 'Learn about Zavyora Tech: 150+ projects delivered across 15+ countries, 98% client satisfaction, 100% IP ownership, and senior engineering leadership in Sargodha, Pakistan.',
+      },
+      '/services': {
+        title: 'Services — Web, Mobile, AI, UI/UX, SEO & SaaS | Zavyora Tech',
+        description: 'Explore Zavyora Tech engineering services: Next.js & React web development, Flutter & React Native mobile apps, custom multi-agent AI & RAG, Figma UI/UX systems, technical SEO, and B2B SaaS architecture.',
+      },
+      '/projects': {
+        title: 'Work & Proprietary SaaS Products — Zavyora Tech',
+        description: 'Browse Zavyora Tech proprietary SaaS platforms (AetherFlow OS, NeuraCortex AI, VaultPay Ledger, OmniSync Studio) and enterprise client case studies.',
+      },
+      '/blogs': {
+        title: 'Engineering Blogs & AI Architecture Insights — Zavyora Tech',
+        description: 'Technical articles from Zavyora Tech covering multi-agent AI systems, zero-downtime Kubernetes failover, fintech ledgers, and WebAssembly.',
+      },
+      '/faqs': {
+        title: 'Frequently Asked Questions — Zavyora Tech',
+        description: 'Answers to common questions about Zavyora Tech engagement models, 100% source code and IP ownership, Agile sprints, security, and post-launch SLA support.',
+      },
+      '/contact': {
+        title: 'Contact Us — Start a Project with Zavyora Tech',
+        description: 'Contact Zavyora Tech at Rehman Plaza, University Road, Sargodha, email info@zavyoratech.com, or call +92 329 1525284 for an architectural review within 24 hours.',
+      },
+      '/privacy-policy': {
+        title: 'Privacy Policy — Zavyora Tech',
+        description: 'Privacy Policy detailing how Zavyora Tech protects client confidentiality, NDA compliance, and personal data.',
+      },
+      '/terms-and-conditions': {
+        title: 'Terms & Conditions — Zavyora Tech',
+        description: 'Terms and Conditions governing software development engagements, deliverables, and 100% intellectual property transfer at Zavyora Tech.',
+      },
     };
-    document.title = titles[pathname] || 'Zavyora Tech — Software Engineering Studio';
+
+    const meta = metaByPath[pathname] || metaByPath['/'];
+    const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    const canonicalUrl = `https://zavyoratech.com${cleanPath}`;
+
+    document.title = meta.title;
+
+    const setMeta = (selector, attr, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]', 'content', meta.description);
+    setMeta('meta[property="og:title"]', 'content', meta.title);
+    setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:description"]', 'content', meta.description);
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -67,8 +111,7 @@ export default function RootLayout() {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
-    canonical.setAttribute('href', `https://zavyoratech.com${cleanPath}`);
+    canonical.setAttribute('href', canonicalUrl);
   }, [pathname]);
 
   return (

@@ -1,8 +1,7 @@
 /**
  * WebMCP (Web Model Context Protocol) Browser Tool Registration
- * Exposes Zavyora Tech's verified studio information, services, SaaS catalog,
- * project inquiry submission, and newsletter subscription to in-browser AI agents
- * via navigator.modelContext.registerTool() on page load.
+ * Exposes Zavyora Tech's verified studio tools to in-browser AI agents
+ * via navigator.modelContext.registerTool() and provideContext() on page load.
  */
 
 let webMcpRegistered = false;
@@ -11,11 +10,7 @@ export function registerZavyoraWebMcpTools() {
   if (webMcpRegistered || typeof navigator === 'undefined') return;
 
   const modelContext = navigator.modelContext;
-  if (!modelContext || typeof modelContext.registerTool !== 'function') {
-    return;
-  }
-
-  webMcpRegistered = true;
+  if (!modelContext) return;
 
   const tools = [
     {
@@ -208,11 +203,27 @@ export function registerZavyoraWebMcpTools() {
     },
   ];
 
-  for (const tool of tools) {
+  if (typeof modelContext.registerTool === 'function') {
+    webMcpRegistered = true;
+    for (const tool of tools) {
+      try {
+        modelContext.registerTool(tool);
+      } catch {
+        // Ignore duplicate registration
+      }
+    }
+  } else if (typeof modelContext.provideContext === 'function') {
+    webMcpRegistered = true;
     try {
-      modelContext.registerTool(tool);
+      modelContext.provideContext({ tools });
     } catch {
-      // Ignore duplicate registration or browser-specific rejections safely
+      // Ignore browser-specific errors
     }
   }
+}
+
+// Re-attempt on DOMContentLoaded / load in case an agent injects navigator.modelContext after initial script evaluation
+if (typeof window !== 'undefined') {
+  window.addEventListener('DOMContentLoaded', registerZavyoraWebMcpTools, { once: true });
+  window.addEventListener('load', registerZavyoraWebMcpTools, { once: true });
 }

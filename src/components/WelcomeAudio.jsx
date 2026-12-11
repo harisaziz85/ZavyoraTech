@@ -145,29 +145,41 @@ export default function WelcomeAudio() {
   };
 
   useEffect(() => {
-    const alreadyPlayed = sessionStorage.getItem('zavyora_welcome_played');
+    let alreadyPlayed = false;
+    try {
+      alreadyPlayed = Boolean(sessionStorage.getItem('zavyora_welcome_played'));
+    } catch {}
     if (alreadyPlayed) return;
 
-    // Small delay for DOM and preloader sync
+    // Only auto-start on timer if browser already has user activation (avoids Chrome AudioContext console warnings)
     const timer = setTimeout(() => {
-      playAutoTunedWelcome();
+      if (navigator.userActivation?.hasBeenActive) {
+        playAutoTunedWelcome();
+      }
     }, 600);
 
-    // Global interaction listener in case browser blocks un-interacted AudioContext
+    // Play immediately on first human pointer, click, or keyboard gesture
     const onAnyGesture = () => {
-      if (!sessionStorage.getItem('zavyora_welcome_played')) {
+      let seen = false;
+      try { seen = Boolean(sessionStorage.getItem('zavyora_welcome_played')); } catch {}
+      if (!seen) {
         playAutoTunedWelcome();
       }
       window.removeEventListener('pointerdown', onAnyGesture);
       window.removeEventListener('click', onAnyGesture);
-      window.removeEventListener('scroll', onAnyGesture);
+      window.removeEventListener('keydown', onAnyGesture);
     };
 
     window.addEventListener('pointerdown', onAnyGesture, { once: true, passive: true });
     window.addEventListener('click', onAnyGesture, { once: true, passive: true });
-    window.addEventListener('scroll', onAnyGesture, { once: true, passive: true });
+    window.addEventListener('keydown', onAnyGesture, { once: true, passive: true });
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('pointerdown', onAnyGesture);
+      window.removeEventListener('click', onAnyGesture);
+      window.removeEventListener('keydown', onAnyGesture);
+    };
   }, []);
 
   const replayWelcome = () => {
