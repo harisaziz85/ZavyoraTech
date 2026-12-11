@@ -11,10 +11,10 @@ ErrorDocument 404 /404.html
 
 # RFC 8288 Link headers advertising llms.txt, Markdown alternate, sitemap, and MCP Server Card
 <IfModule mod_headers.c>
-  Header always append Link "<https://zavyoratech.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
-  Header always append Link "<https://zavyoratech.com/api/markdown.php>; rel=\"alternate\"; type=\"text/markdown\""
-  Header always append Link "<https://zavyoratech.com/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
-  Header always append Link "<https://zavyoratech.com/.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+  Header always append Link '<https://zavyoratech.com/llms.txt>; rel="describedby"; type="text/plain"'
+  Header always append Link '<https://zavyoratech.com/api/markdown.php>; rel="alternate"; type="text/markdown"'
+  Header always append Link '<https://zavyoratech.com/sitemap.xml>; rel="sitemap"; type="application/xml"'
+  Header always append Link '<https://zavyoratech.com/.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"'
   Header always merge Vary "Accept"
 </IfModule>
 
