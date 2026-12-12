@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Send, Mail, Phone, MapPin, CheckCircle2, Clock, 
-  Sparkles, ShieldCheck, ArrowRight, MessageSquare, 
+  Send, Mail, Phone, MapPin, CheckCircle2, Clock, ShieldCheck, ArrowRight, MessageSquare, 
   Building2, User, Globe
 } from 'lucide-react';
 import MilitaryMapEmbed from './MilitaryMapEmbed';

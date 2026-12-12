@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
-  BookOpen, Clock, Calendar, ArrowRight, ChevronLeft, ChevronRight, Sparkles 
+  BookOpen, Clock, Calendar, ArrowRight, ChevronLeft, ChevronRight 
 } from 'lucide-react';
 
 export default function HomeBlogsSection() {

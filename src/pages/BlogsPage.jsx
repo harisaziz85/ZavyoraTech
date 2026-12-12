@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
   BookOpen, Clock, Calendar, ArrowRight, User, Tag, 
-  Search, Sparkles, TrendingUp, Cpu, Cloud, Smartphone, 
+  Search, TrendingUp, Cpu, Cloud, Smartphone, 
   Layers, Shield, ExternalLink, ChevronRight
 } from 'lucide-react';
 import SectionDivider from '../components/SectionDivider';

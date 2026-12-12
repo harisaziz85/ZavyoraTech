@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useSpring, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ChevronUp, ChevronDown, ArrowRight, Sparkles } from 'lucide-react';
+import { ChevronUp, ChevronDown, ArrowRight } from 'lucide-react';
 
 /**
  * CMS Arc Project Gallery — Full 100vh Sticky Scroll-Driven Experience
@@ -204,7 +204,6 @@ export default function ProjectsSection() {
           className="relative z-10 flex flex-col items-center text-center"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00A7E1]/10 border border-[#00A7E1]/30 text-[#00A7E1] text-xs font-mono uppercase tracking-widest mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
             <span>PORTFOLIO SHOWCASE</span>
           </div>
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { motion, animate, stagger, AnimatePresence } from 'framer-motion';
-import { Sparkles, CheckCircle2, ArrowRight, ExternalLink, Cpu, Code2, Layers } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ExternalLink, Cpu, Code2, Layers } from 'lucide-react';
 
 // Official Technology Brand SVG Icons from SimpleIcons, FontAwesome & Tabler
 import { 
@@ -734,7 +734,6 @@ export default function TechStackSection() {
         className="flex flex-col items-center text-center mb-10 select-none"
       >
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00A7E1]/10 border border-[#00A7E1]/30 text-[#00A7E1] text-xs font-mono uppercase tracking-widest mb-3">
-          <Sparkles className="w-3.5 h-3.5" />
           <span>TECH ECOSYSTEM</span>
         </div>
 

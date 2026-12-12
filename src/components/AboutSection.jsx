@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Cpu, Code2, Users2, ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Cpu, Code2, Users2, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export default function AboutSection() {
   const highlights = [
@@ -28,7 +28,6 @@ export default function AboutSection() {
         className="flex flex-col items-center text-center mb-16"
       >
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00A7E1]/10 border border-[#00A7E1]/30 text-[#00A7E1] text-xs font-mono uppercase tracking-widest mb-3">
-          <Sparkles className="w-3.5 h-3.5" />
           <span>WHO WE ARE</span>
         </div>
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Lock, Eye, FileText, CheckCircle2, Server, Globe, Sparkles } from 'lucide-react';
+import { ShieldCheck, Lock, Eye, FileText, CheckCircle2, Server, Globe } from 'lucide-react';
 import SectionDivider from '../components/SectionDivider';
 
 export default function PrivacyPolicyPage() {

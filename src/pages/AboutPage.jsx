@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
 import AboutSection from '../components/AboutSection';
 import WorkflowSection from '../components/WorkflowSection';
 import TestimonialsSection from '../components/TestimonialsSection';
@@ -22,7 +21,6 @@ export default function AboutPage() {
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[850px] h-[360px] bg-[#00A7E1]/25 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00A7E1]/20 border border-[#00A7E1]/50 text-[#00E5FF] text-xs font-mono uppercase tracking-widest mb-5 backdrop-blur-md shadow-lg shadow-[#00A7E1]/10">
-          <Sparkles className="w-3.5 h-3.5 text-[#00E5FF]" />
           <span>COMPANY ARCHITECTURE</span>
         </div>
 

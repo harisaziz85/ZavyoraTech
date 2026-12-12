@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   ArrowLeft, ArrowRight, ExternalLink, CheckCircle2, 
-  Layers, Terminal, Globe, Calendar, Sparkles, ShieldCheck 
+  Layers, Terminal, Globe, Calendar, ShieldCheck 
 } from 'lucide-react';
 import SectionDivider from '../components/SectionDivider';
 
@@ -112,7 +112,6 @@ export default function ProjectDetailPage() {
         </div>
 
         <div className="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00A7E1]/20 border border-[#00A7E1]/50 text-[#00E5FF] text-xs font-mono uppercase tracking-widest mb-4 backdrop-blur-md">
-          <Sparkles className="w-3.5 h-3.5" />
           <span>CASE STUDY SHOWCASE</span>
         </div>
 

@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   ArrowLeft, ArrowRight, Clock, Calendar, Share2, 
-  CheckCircle2, Sparkles, BookOpen, User, Tag, Terminal, Layers
+  CheckCircle2, BookOpen, User, Tag, Terminal, Layers
 } from 'lucide-react';
 import SectionDivider from '../components/SectionDivider';
 

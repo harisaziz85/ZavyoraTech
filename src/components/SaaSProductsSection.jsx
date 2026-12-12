@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
-  Boxes, Sparkles, ArrowRight, CheckCircle2, Zap, Shield, 
+  Boxes, ArrowRight, CheckCircle2, Zap, Shield, 
   ExternalLink, Server, Bot, Activity, Layers, Terminal, ChevronRight
 } from 'lucide-react';
 
@@ -169,7 +169,6 @@ export default function SaaSProductsSection() {
               <div>
                 {/* Badge Tag */}
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A7E1]/15 border border-[#00A7E1]/30 text-[#00E5FF] text-[11px] font-mono tracking-wider mb-4">
-                  <Sparkles className="w-3.5 h-3.5" />
                   <span>{active.badge}</span>
                 </div>
 

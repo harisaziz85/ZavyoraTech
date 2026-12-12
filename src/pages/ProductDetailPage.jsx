@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   ArrowLeft, ArrowRight, CheckCircle2, Shield, Zap, 
-  ExternalLink, Server, Bot, Activity, Layers, Terminal, Sparkles 
+  ExternalLink, Server, Bot, Activity, Layers, Terminal 
 } from 'lucide-react';
 import SectionDivider from '../components/SectionDivider';
 
@@ -136,7 +136,6 @@ export default function ProductDetailPage() {
             color: product.accent
           }}
         >
-          <Sparkles className="w-3.5 h-3.5" />
           <span>{product.badge}</span>
         </div>
 

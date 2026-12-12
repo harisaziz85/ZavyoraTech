@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent, useSpring, use
 import { Link } from 'react-router-dom';
 import { 
   Globe, Smartphone, Brain, Palette, TrendingUp, Boxes, 
-  ArrowRight, CheckCircle2, Sparkles 
+  ArrowRight, CheckCircle2 
 } from 'lucide-react';
 
 export default function ServicesSection() {
@@ -277,7 +277,6 @@ export default function ServicesSection() {
                     <ActiveIcon className="w-5 h-5" />
                   </div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A7E1]/10 border border-[#00A7E1]/30 text-[#00A7E1] text-xs font-mono uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5" />
                     <span>{current.tagline}</span>
                   </div>
                 </div>

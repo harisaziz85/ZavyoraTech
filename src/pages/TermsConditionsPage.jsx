@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FileCode, CheckCircle2, AlertCircle, Scale, Shield, ArrowRight, Sparkles, Terminal } from 'lucide-react';
+import { FileCode, CheckCircle2, AlertCircle, Scale, Shield, ArrowRight, Terminal } from 'lucide-react';
 import SectionDivider from '../components/SectionDivider';
 
 export default function TermsConditionsPage() {

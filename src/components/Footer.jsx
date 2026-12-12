@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { 
   Mail, Phone, MapPin, ArrowRight, Github, Linkedin, 
   Twitter, Instagram, Send, ShieldCheck, CheckCircle2, 
-  Terminal, Globe, Sparkles 
+  Terminal, Globe 
 } from 'lucide-react';
 import Logo from './Logo';
 

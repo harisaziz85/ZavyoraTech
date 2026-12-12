@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
-  Plus, Minus, HelpCircle, Sparkles, MessageSquare, 
+  Plus, Minus, HelpCircle, MessageSquare, 
   ArrowRight, ShieldCheck, Zap, Code2, Users2 
 } from 'lucide-react';
 
