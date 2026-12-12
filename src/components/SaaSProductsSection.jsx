@@ -1,102 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
   Boxes, ArrowRight, CheckCircle2, Zap, Shield, 
   ExternalLink, Server, Bot, Activity, Layers, Terminal, ChevronRight
 } from 'lucide-react';
+import { useCms } from '../context/CmsContext';
 
 export default function SaaSProductsSection() {
+  const { cms } = useCms();
   const [selectedProduct, setSelectedProduct] = useState(0);
 
-  const products = [
-    {
-      id: "aetherflow",
-      name: "AetherFlow OS",
-      badge: "ENTERPRISE SAAS",
-      tagline: "Autonomous Multi-Cloud Kubernetes Orchestrator",
-      description: "A centralized cloud telemetry and automated failover control plane. Features zero-trust security mesh, sub-second edge deployment pipelines, and intelligent multi-region database sharding.",
-      metrics: [
-        { label: "Sustained Throughput", val: "10M+ req/sec" },
-        { label: "P99 Edge Latency", val: "<12ms" },
-        { label: "High Availability SLA", val: "99.999%" }
-      ],
-      features: [
-        "Multi-cloud automated traffic failover across AWS & GCP",
-        "Zero-trust mTLS microservice mesh with real-time audit logs",
-        "One-click blue-green canary deployment rollouts",
-        "Automated cost optimization & unused pod harvesting"
-      ],
-      tech: ["Go", "Kubernetes", "Next.js", "gRPC", "eBPF", "Grafana"],
-      previewImg: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-      accent: "#00A7E1"
-    },
-    {
-      id: "neuracortex",
-      name: "NeuraCortex AI",
-      badge: "AGENTIC AI PLATFORM",
-      tagline: "Enterprise Multi-Agent Cognitive Automation Engine",
-      description: "Autonomous reasoning infrastructure for financial, legal, and operational institutions. Deploys custom RAG vector databases, real-time citation tracking, and secure isolated self-hosted LLM clusters.",
-      metrics: [
-        { label: "Reasoning Accuracy", val: "99.7%" },
-        { label: "Vector Search Index", val: "<15ms" },
-        { label: "Manual Hours Saved", val: "85%" }
-      ],
-      features: [
-        "Enterprise RAG vector pipeline with hybrid reranking",
-        "Multi-agent collaborative reasoning graph with human-in-the-loop",
-        "Air-gapped on-premise model weights deployment option",
-        "Strict SOC-2 Type II and HIPAA compliant data boundary"
-      ],
-      tech: ["Python", "PyTorch", "FastAPI", "Pinecone", "LangGraph", "Docker"],
-      previewImg: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-      accent: "#6366F1"
-    },
-    {
-      id: "vaultpay",
-      name: "VaultPay Ledger",
-      badge: "FINTECH CORE INFRA",
-      tagline: "High-Throughput Sub-Second Payment & Billing Terminal",
-      description: "Distributed multi-currency ledger and programmatic metered billing engine. Built for global subscription platforms requiring real-time fraud mitigation and automated tax reconciliation.",
-      metrics: [
-        { label: "Settlement Speed", val: "<120ms" },
-        { label: "Fraud Detection", val: "99.94%" },
-        { label: "Global Currencies", val: "135+" }
-      ],
-      features: [
-        "Real-time double-entry immutable ledger accounting",
-        "Dynamic Stripe, Adyen & crypto rails routing with automated fallback",
-        "AI-powered predictive chargeback and fraud mitigation",
-        "Automated automated VAT/sales tax calculation across 48 jurisdictions"
-      ],
-      tech: ["Rust", "Node.js", "PostgreSQL", "Redis", "Stripe", "Kafka"],
-      previewImg: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80",
-      accent: "#00E5FF"
-    },
-    {
-      id: "omnisync",
-      name: "OmniSync Studio",
-      badge: "COLLABORATIVE WORKSPACE",
-      tagline: "Real-Time 60FPS Infinite Architecture Canvas",
-      description: "High-performance collaborative visual diagramming tool built on WebAssembly and WebGL. Enables engineering teams to architect distributed systems, map telemetry, and simulate load in real time.",
-      metrics: [
-        { label: "Rendering Rate", val: "60 FPS" },
-        { label: "Concurrent Nodes", val: "50,000+" },
-        { label: "Sync Roundtrip", val: "<18ms" }
-      ],
-      features: [
-        "Zero-latency multi-user presence cursor sync with WebSockets",
-        "Live architectural topology simulator with packet loss modeling",
-        "Export to Terraform, Kubernetes manifests & AWS CDK in one click",
-        "Offline-first local CRDT database synchronization"
-      ],
-      tech: ["WebAssembly", "WebGL", "React", "Rust", "WebSockets", "Tailwind"],
-      previewImg: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
-      accent: "#10B981"
-    }
-  ];
+  const products = cms.products || [];
 
-  const active = products[selectedProduct];
+  useEffect(() => {
+    if (products.length > 0 && selectedProduct >= products.length) {
+      setSelectedProduct(0);
+    }
+  }, [products.length, selectedProduct]);
+
+  const active = products[selectedProduct] || products[0];
+  if (!active) return null;
+
+  const activeFeatures = Array.isArray(active.features) ? active.features : [];
+  const activeTech = Array.isArray(active.tech) ? active.tech : Array.isArray(active.techStack) ? active.techStack : [];
+  const activeImage = active.previewImg || active.image || '';
+  const visitHref = active.visitUrl && active.visitUrl.trim() ? active.visitUrl.trim() : `/products/${active.id}`;
 
   return (
     <section id="saas-products" className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-28 flex flex-col items-center bg-[#02050e] overflow-hidden">
@@ -186,7 +115,7 @@ export default function SaaSProductsSection() {
 
                 {/* Key Functionality & Requirements */}
                 <div className="space-y-2.5 mb-6">
-                  {active.features.map((feat, i) => (
+                  {activeFeatures.map((feat, i) => (
                     <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
                       <CheckCircle2 className="w-4 h-4 text-[#00A7E1] shrink-0 mt-0.5" />
                       <span>{feat}</span>
@@ -196,7 +125,7 @@ export default function SaaSProductsSection() {
 
                 {/* Tech Pills */}
                 <div className="flex flex-wrap gap-2 mb-8">
-                  {active.tech.map((t, i) => (
+                  {activeTech.map((t, i) => (
                     <span 
                       key={i}
                       className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-slate-300"
@@ -218,7 +147,7 @@ export default function SaaSProductsSection() {
                 </Link>
 
                 <a
-                  href={`/products/${active.id}`}
+                  href={visitHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto px-6 py-3.5 rounded-full glassy-btn-secondary text-slate-200 hover:text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer hover:border-[#00A7E1]/60 transition-all"
@@ -234,20 +163,11 @@ export default function SaaSProductsSection() {
               <div className="relative rounded-3xl p-1 bg-gradient-to-tr from-[#00A7E1]/40 via-purple-500/20 to-cyan-400/40 shadow-2xl overflow-hidden group">
                 <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden bg-slate-950">
                   <img
-                    src={active.previewImg}
+                    src={activeImage}
                     alt={active.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-85"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-
-                  {/* High-tech floating status pill inside preview */}
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between p-3 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 text-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                      <span className="text-white font-mono">LIVE CLOUD PROD</span>
-                    </div>
-                    <span className="text-[#00E5FF] font-mono text-[11px]">API v2.4 Active</span>
-                  </div>
                 </div>
               </div>
             </div>

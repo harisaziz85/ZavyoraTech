@@ -7,135 +7,36 @@ import {
   Layers, Shield, ExternalLink, ChevronRight
 } from 'lucide-react';
 import SectionDivider from '../components/SectionDivider';
+import { useCms } from '../context/CmsContext';
 
 export default function BlogsPage() {
+  const { cms } = useCms();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = [
-    'All',
-    'AI & Machine Learning',
-    'Cloud Architecture',
-    'SaaS Engineering',
-    'Mobile & Cross-Platform',
-    'Cybersecurity & Web3'
-  ];
+  const allPosts = cms.blogs || [];
+  const featuredPost = allPosts.find((p) => p.featured) || allPosts[0] || null;
+  const blogPosts = featuredPost
+    ? allPosts.filter((p) => p.id !== featuredPost.id)
+    : [];
 
-  const featuredPost = {
-    id: 'ai-agents-production-2025',
-    title: 'Architecting Enterprise Multi-Agent Cognitive Systems for Sub-Second Reasoning',
-    excerpt: 'How we engineer distributed LangGraph reasoning clusters, air-gapped vector pipelines, and hybrid reranking matrices capable of serving Fortune 500 decision automation at 10k req/sec.',
-    category: 'AI & Machine Learning',
-    readTime: '6 min read',
-    date: 'Nov 26, 2024',
-    author: {
-      name: 'Haris Aziz',
-      role: 'Chief Architect, Zavyora Tech',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
-    },
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80',
-    tags: ['Agentic AI', 'Vector DB', 'Kubernetes', 'FastAPI']
-  };
+  const dynamicCats = Array.from(
+    new Set(allPosts.map((p) => p.category).filter(Boolean))
+  );
+  const categories = ['All', ...dynamicCats];
 
-  const blogPosts = [
-    {
-      id: 'kubernetes-multi-cloud-orchestration',
-      title: 'Zero-Downtime Multi-Cloud Kubernetes Orchestration Across AWS and GCP',
-      excerpt: 'Detailed teardown of eBPF-driven service mesh, automated BGP routing, and cross-provider failover without dropping active WebSocket connections.',
-      category: 'Cloud Architecture',
-      readTime: '8 min read',
-      date: 'Nov 20, 2024',
-      author: {
-        name: 'Zaryab Khan',
-        role: 'DevOps Lead',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-      tags: ['Kubernetes', 'eBPF', 'Terraform', 'Multi-Cloud']
-    },
-    {
-      id: 'fintech-subsecond-ledger-architecture',
-      title: 'Designing High-Throughput Distributed Ledgers with Sub-Second Settling',
-      excerpt: 'Explaining our event-driven CQRS ledger architecture handling multi-currency global transactions with zero reconciliation drift.',
-      category: 'SaaS Engineering',
-      readTime: '7 min read',
-      date: 'Nov 14, 2024',
-      author: {
-        name: 'Ali Raza',
-        role: 'Fintech Systems Engineer',
-        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80',
-      tags: ['Fintech', 'Go', 'PostgreSQL', 'Kafka']
-    },
-    {
-      id: 'nextjs-15-enterprise-performance',
-      title: 'Next.js 15 Partial Prerendering and Server Actions at Enterprise Scale',
-      excerpt: 'Optimizing LCP and INP across million-page digital commerce storefronts using edge streaming, micro-caching, and dynamic segment boundaries.',
-      category: 'SaaS Engineering',
-      readTime: '5 min read',
-      date: 'Nov 08, 2024',
-      author: {
-        name: 'Hamza Sheikh',
-        role: 'Frontend Principal',
-        avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
-      tags: ['Next.js', 'React 19', 'Performance', 'Vercel']
-    },
-    {
-      id: 'flutter-offline-first-mobile-sync',
-      title: 'Offline-First Mobile Architecture: SQLite Vector Sync with CRDT Protocols',
-      excerpt: 'Solving asynchronous conflict resolution in mobile applications deployed in bandwidth-constrained and enterprise remote field setups.',
-      category: 'Mobile & Cross-Platform',
-      readTime: '6 min read',
-      date: 'Oct 30, 2024',
-      author: {
-        name: 'Usman Farooq',
-        role: 'Mobile Solutions Lead',
-        avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80',
-      tags: ['Flutter', 'CRDT', 'SQLite', 'Mobile']
-    },
-    {
-      id: 'zerotrust-soc2-compliance-automation',
-      title: 'Automated SOC-2 Type II Compliance for Cloud-Native SaaS Deployments',
-      excerpt: 'Continuous compliance pipelines using Open Policy Agent (OPA), AWS CloudTrail streaming, and automated ephemeral credential rotation.',
-      category: 'Cybersecurity & Web3',
-      readTime: '9 min read',
-      date: 'Oct 22, 2024',
-      author: {
-        name: 'Zaryab Khan',
-        role: 'DevOps & Security',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-      tags: ['Zero Trust', 'SOC-2', 'OPA', 'Security']
-    },
-    {
-      id: 'webassembly-rust-canvas-acceleration',
-      title: 'Accelerating Browser CAD and 3D Canvases with Rust and WebAssembly',
-      excerpt: 'Achieving locked 120 FPS WebGL rendering of complex architectural models by shifting computational geometry to Rust compiled WASM threads.',
-      category: 'SaaS Engineering',
-      readTime: '7 min read',
-      date: 'Oct 15, 2024',
-      author: {
-        name: 'Ali Raza',
-        role: 'Core Systems Engineer',
-        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-      tags: ['Rust', 'WebAssembly', 'WebGL', 'Three.js']
-    }
-  ];
+  const sourcePosts =
+    selectedCategory === 'All' && !searchQuery ? blogPosts : allPosts;
 
-  const filteredPosts = blogPosts.filter((post) => {
-    const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
-    const matchesSearch = 
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+  const filteredPosts = sourcePosts.filter((post) => {
+    const matchesCategory =
+      selectedCategory === 'All' || post.category === selectedCategory;
+    const q = searchQuery.toLowerCase();
+    const matchesSearch =
+      !q ||
+      (post.title || '').toLowerCase().includes(q) ||
+      (post.excerpt || '').toLowerCase().includes(q) ||
+      (post.tags || []).some((t) => t.toLowerCase().includes(q));
     return matchesCategory && matchesSearch;
   });
 
@@ -207,7 +108,7 @@ export default function BlogsPage() {
         </div>
 
         {/* Featured Editorial Post (when no search or "All" is active) */}
-        {selectedCategory === 'All' && !searchQuery && (
+        {selectedCategory === 'All' && !searchQuery && featuredPost && (
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -239,7 +140,7 @@ export default function BlogsPage() {
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-6">
-                    {featuredPost.tags.map((tag) => (
+                    {(featuredPost.tags || []).map((tag) => (
                       <span key={tag} className="text-xs px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-300 font-mono">
                         #{tag}
                       </span>
@@ -250,13 +151,13 @@ export default function BlogsPage() {
                 <div className="flex items-center justify-between pt-6 border-t border-slate-800/80">
                   <div className="flex items-center gap-3">
                     <img 
-                      src={featuredPost.author.avatar} 
-                      alt={featuredPost.author.name}
+                      src={featuredPost.author?.avatar || '/assets/logo.png'} 
+                      alt={featuredPost.author?.name || 'Zavyora Team'}
                       className="w-10 h-10 rounded-full object-cover border border-[#00A7E1]/40" 
                     />
                     <div>
-                      <p className="text-sm font-semibold text-white">{featuredPost.author.name}</p>
-                      <p className="text-xs text-slate-400">{featuredPost.author.role}</p>
+                      <p className="text-sm font-semibold text-white">{featuredPost.author?.name || 'Zavyora Team'}</p>
+                      <p className="text-xs text-slate-400">{featuredPost.author?.role || 'Editorial'}</p>
                     </div>
                   </div>
 
@@ -335,7 +236,7 @@ export default function BlogsPage() {
 
                     {/* Tags */}
                     <div className="flex flex-wrap gap-1.5 mb-2">
-                      {post.tags.slice(0, 3).map((tag) => (
+                      {(post.tags || []).slice(0, 3).map((tag) => (
                         <span key={tag} className="text-[10px] px-2 py-0.5 rounded bg-slate-800/60 border border-slate-700/50 text-slate-400 font-mono">
                           #{tag}
                         </span>
@@ -348,13 +249,13 @@ export default function BlogsPage() {
                 <div className="px-6 pb-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <img 
-                      src={post.author.avatar} 
-                      alt={post.author.name}
+                      src={post.author?.avatar || '/assets/logo.png'} 
+                      alt={post.author?.name || 'Zavyora Team'}
                       className="w-8 h-8 rounded-full object-cover border border-slate-700" 
                     />
                     <div className="text-xs">
-                      <p className="font-semibold text-white leading-tight">{post.author.name}</p>
-                      <p className="text-[10px] text-slate-400 leading-tight">{post.author.role}</p>
+                      <p className="font-semibold text-white leading-tight">{post.author?.name || 'Zavyora Team'}</p>
+                      <p className="text-[10px] text-slate-400 leading-tight">{post.author?.role || 'Editorial'}</p>
                     </div>
                   </div>
 

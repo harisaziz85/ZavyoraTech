@@ -2,16 +2,13 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useSpring, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ChevronUp, ChevronDown, ArrowRight } from 'lucide-react';
+import { useCms } from '../context/CmsContext';
 
 /**
  * CMS Arc Project Gallery — Full 100vh Sticky Scroll-Driven Experience
- * Features:
- * - Full 100vh pinned showcase card on desktop (lg+) that steps through all 6 projects
- *   one-by-one as the user scrolls before naturally releasing to the next section.
- * - Left Column: Full-height High-Res Preview with smooth cross-fade, watermark, and CTA.
- * - Right Column: Interactive Circular Arc Track synced with page scroll, arrow buttons, and clicks.
  */
 export default function ProjectsSection() {
+  const { cms } = useCms();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const dragStartY = useRef(0);
@@ -20,70 +17,14 @@ export default function ProjectsSection() {
   const arcContainerRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const projects = [
-    {
-      id: 1,
-      title: 'AETHER CLOUD PLATFORM',
-      subtitle: 'Enterprise SaaS / Infrastructure',
-      overview: 'Autonomous multi-cloud orchestrator providing resilient edge failovers, real-time telemetry pipelines, and automated zero-trust security meshes.',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85',
-      stats: '10M+ Daily Events',
-      tags: ['Next.js', 'Go', 'Kubernetes', 'GraphQL'],
-      link: '#contact'
-    },
-    {
-      id: 2,
-      title: 'NEURAFLOW AGENTIC AI',
-      subtitle: 'Cognitive AI / Machine Learning',
-      overview: 'Enterprise-grade multi-agent reasoning architecture with custom RAG vector databases, low-latency reasoning engines, and automated workflows.',
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=85',
-      stats: '99.4% Precision Rate',
-      tags: ['PyTorch', 'FastAPI', 'Pinecone', 'React'],
-      link: '#contact'
-    },
-    {
-      id: 3,
-      title: 'PULSEPAY FINTECH SUITE',
-      subtitle: 'Mobile / Cross-Platform Rails',
-      overview: 'Next-generation biometric payment terminal and mobile application with sub-second ledger settlement and interactive fraud prevention.',
-      image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1400&q=85',
-      stats: '<150ms Settlement',
-      tags: ['Flutter', 'Node.js', 'Stripe', 'Redis'],
-      link: '#contact'
-    },
-    {
-      id: 4,
-      title: 'SYNAPSE LABS WORKSPACE',
-      subtitle: 'Web Apps / WebAssembly',
-      overview: 'Real-time infinite canvas built with WebAssembly for distributed systems architecture, collaborative drafting, and cloud telemetry maps.',
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1400&q=85',
-      stats: '60 FPS Canvas Render',
-      tags: ['React', 'WebAssembly', 'Tailwind', 'Rust'],
-      link: '#contact'
-    },
-    {
-      id: 5,
-      title: 'QUANTUM HEALTH VAULT',
-      subtitle: 'Digital Health / Cryptography',
-      overview: 'HIPAA-compliant decentralized patient records infrastructure utilizing post-quantum cryptography and instant doctor-patient telemetry.',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=85',
-      stats: '100% Zero-Leak SLA',
-      tags: ['Next.js', 'Rust', 'PostgreSQL', 'WebSockets'],
-      link: '#contact'
-    },
-    {
-      id: 6,
-      title: 'HYPERION COMMERCE HUB',
-      subtitle: 'Headless E-Commerce / Scale',
-      overview: 'Ultra-fast headless commerce platform optimized for 100k peak concurrent checkouts with real-time stock sync and personalized AI feeds.',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85',
-      stats: '0.4s Checkout Time',
-      tags: ['Shopify Plus', 'React', 'Tailwind', 'Cloudflare'],
-      link: '#contact'
-    }
-  ];
-
+  const projects = cms.projects || [];
   const total = projects.length;
+
+  useEffect(() => {
+    if (total > 0 && activeIndex >= total) {
+      setActiveIndex(0);
+    }
+  }, [total, activeIndex]);
 
   // Scroll-driven sticky runway progress (works seamlessly with Lenis, trackpad, wheel & scrollbar)
   const { scrollYProgress } = useScroll({
@@ -182,7 +123,12 @@ export default function ProjectsSection() {
     if (delta > 30) prevProject();
   };
 
-  const activeProject = projects[activeIndex];
+  const activeProject = projects[activeIndex] || projects[0];
+  if (!activeProject) return null;
+
+  const activeTags = activeProject.techStack || activeProject.tags || [];
+  const activeDisplayNum = String(activeIndex + 1).padStart(2, '0');
+  const totalDisplayNum = String(total).padStart(2, '0');
 
   // Mathematical circular arc calculations
   const arcRadius = 440;
@@ -216,7 +162,7 @@ export default function ProjectsSection() {
         </motion.div>
       </div>
 
-      {/* Sticky 100vh Scroll Runway — Pins until all 6 projects have scrolled through */}
+      {/* Sticky 100vh Scroll Runway — Pins until all projects have scrolled through */}
       <div
         ref={runwayRef}
         className="relative w-full lg:h-[460vh]"
@@ -264,12 +210,14 @@ export default function ProjectsSection() {
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 w-full">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/80 border border-white/20 text-[#00A7E1] text-xs font-mono uppercase tracking-widest backdrop-blur-md">
                   <span className="w-2 h-2 rounded-full bg-[#00A7E1] animate-ping" />
-                  <span>PROJECT 0{activeProject.id} / 0{total}</span>
+                  <span>PROJECT {activeDisplayNum} / {totalDisplayNum}</span>
                 </div>
 
-                <div className="px-3.5 py-1.5 rounded-full bg-slate-950/80 border border-white/20 text-white font-mono text-xs backdrop-blur-md">
-                  {activeProject.stats}
-                </div>
+                {activeProject.stats && (
+                  <div className="px-3.5 py-1.5 rounded-full bg-slate-950/80 border border-white/20 text-white font-mono text-xs backdrop-blur-md">
+                    {activeProject.stats}
+                  </div>
+                )}
               </div>
 
               {/* Bottom Project Details & Action */}
@@ -296,7 +244,7 @@ export default function ProjectsSection() {
 
                     {/* Tech Pills */}
                     <div className="flex flex-wrap gap-2 mb-8">
-                      {activeProject.tags.map((t) => (
+                      {activeTags.slice(0, 6).map((t) => (
                         <span 
                           key={t}
                           className="px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[11px] font-mono text-slate-300 backdrop-blur-sm"
@@ -337,7 +285,7 @@ export default function ProjectsSection() {
 
               {/* Watermark in background */}
               <div className="absolute right-6 top-20 font-varino text-7xl sm:text-8xl lg:text-9xl text-white/[0.04] select-none pointer-events-none">
-                0{activeProject.id}
+                {activeDisplayNum}
               </div>
             </div>
 
@@ -439,7 +387,7 @@ export default function ProjectsSection() {
                         <span className={`font-mono text-xs sm:text-sm font-bold ${
                           isCenter ? 'text-[#00A7E1]' : 'text-slate-600'
                         }`}>
-                          0{project.id}
+                          {String(projectIndex + 1).padStart(2, '0')}
                         </span>
 
                         <div>
@@ -449,7 +397,7 @@ export default function ProjectsSection() {
                             {project.title}
                           </h4>
                           <p className="text-[11px] font-mono text-slate-500 mt-0.5">
-                            {project.subtitle.split('/')[0]}
+                            {(project.subtitle || '').split('/')[0]}
                           </p>
                         </div>
                       </div>

@@ -4,87 +4,12 @@ import { Link } from 'react-router-dom';
 import { 
   BookOpen, Clock, Calendar, ArrowRight, ChevronLeft, ChevronRight 
 } from 'lucide-react';
+import { useCms } from '../context/CmsContext';
 
 export default function HomeBlogsSection() {
   const scrollContainerRef = useRef(null);
-
-  const blogPosts = [
-    {
-      id: 'ai-agents-production-2025',
-      title: 'Architecting Enterprise Multi-Agent Cognitive Systems for Sub-Second Reasoning',
-      excerpt: 'How we engineer distributed LangGraph reasoning clusters, air-gapped vector pipelines, and hybrid reranking matrices.',
-      category: 'AI & Machine Learning',
-      readTime: '6 min read',
-      date: 'Nov 26, 2024',
-      author: {
-        name: 'Haris Aziz',
-        role: 'Chief Architect',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-      tag: 'Agentic AI'
-    },
-    {
-      id: 'kubernetes-multi-cloud-orchestration',
-      title: 'Zero-Downtime Multi-Cloud Kubernetes Orchestration Across AWS and GCP',
-      excerpt: 'Detailed teardown of eBPF-driven service mesh, automated BGP routing, and cross-provider failover pipelines.',
-      category: 'Cloud Architecture',
-      readTime: '8 min read',
-      date: 'Nov 20, 2024',
-      author: {
-        name: 'Zaryab Khan',
-        role: 'DevOps Lead',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-      tag: 'eBPF Mesh'
-    },
-    {
-      id: 'fintech-subsecond-ledger-architecture',
-      title: 'Designing High-Throughput Distributed Ledgers with Sub-Second Settling',
-      excerpt: 'Explaining our event-driven CQRS ledger architecture handling multi-currency global transactions with zero drift.',
-      category: 'SaaS Engineering',
-      readTime: '7 min read',
-      date: 'Nov 14, 2024',
-      author: {
-        name: 'Ali Raza',
-        role: 'Fintech Systems Lead',
-        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80',
-      tag: 'Fintech'
-    },
-    {
-      id: 'nextjs-15-enterprise-performance',
-      title: 'Next.js 15 Partial Prerendering and Server Actions at Enterprise Scale',
-      excerpt: 'Optimizing LCP and INP across million-page digital commerce storefronts using edge streaming and dynamic boundaries.',
-      category: 'SaaS Engineering',
-      readTime: '5 min read',
-      date: 'Nov 08, 2024',
-      author: {
-        name: 'Hamza Sheikh',
-        role: 'Frontend Principal',
-        avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
-      tag: 'Next.js 15'
-    },
-    {
-      id: 'flutter-offline-first-mobile-sync',
-      title: 'Offline-First Mobile Architecture: SQLite Vector Sync with CRDT Protocols',
-      excerpt: 'Solving asynchronous conflict resolution in mobile applications deployed in bandwidth-constrained setups.',
-      category: 'Mobile & Apps',
-      readTime: '6 min read',
-      date: 'Oct 30, 2024',
-      author: {
-        name: 'Usman Farooq',
-        role: 'Mobile Solutions Lead',
-        avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80'
-      },
-      image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80',
-      tag: 'Flutter'
-    }
-  ];
+  const { cms } = useCms();
+  const blogPosts = (cms.blogs || []).slice(0, 8);
 
   const scrollLeft = () => {
     if (scrollContainerRef.current) {
@@ -211,7 +136,7 @@ export default function HomeBlogsSection() {
                   </p>
 
                   <span className="inline-block text-[10px] px-2.5 py-0.5 rounded bg-slate-800/70 border border-slate-700/60 text-slate-300 font-mono">
-                    #{post.tag}
+                    #{(Array.isArray(post.tags) && post.tags[0]) || post.tag || post.category || 'Tech'}
                   </span>
                 </div>
               </div>
@@ -220,13 +145,13 @@ export default function HomeBlogsSection() {
               <div className="px-6 pb-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <img
-                    src={post.author.avatar}
-                    alt={post.author.name}
+                    src={post.author?.avatar || '/assets/logo.png'}
+                    alt={post.author?.name || 'Zavyora Team'}
                     className="w-7 h-7 rounded-full object-cover border border-slate-700"
                   />
                   <div className="text-xs">
-                    <p className="font-semibold text-white leading-tight">{post.author.name}</p>
-                    <p className="text-[10px] text-slate-400 leading-tight">{post.author.role}</p>
+                    <p className="font-semibold text-white leading-tight">{post.author?.name || 'Zavyora Team'}</p>
+                    <p className="text-[10px] text-slate-400 leading-tight">{post.author?.role || 'Editorial'}</p>
                   </div>
                 </div>
 

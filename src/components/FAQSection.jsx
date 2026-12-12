@@ -5,19 +5,16 @@ import {
   Plus, Minus, HelpCircle, MessageSquare, 
   ArrowRight, ShieldCheck, Zap, Code2, Users2 
 } from 'lucide-react';
+import { useCms } from '../context/CmsContext';
 
 /**
  * Enterprise Software House FAQ Section
- * Features:
- * - High-tech dark aesthetic with electric cyan highlights (#00A7E1).
- * - Category filter pills for easy categorization.
- * - Smooth Framer Motion accordion expandable items with active glass border glow.
- * - Software house specific questions (Engagement models, IP ownership, Tech Stack, Timelines, Security).
- * - Direct "Still have questions? Chat with our team" CTA banner.
  */
 export default function FAQSection() {
+  const { cms } = useCms();
+  const faqs = cms.faqs || [];
   const [activeTab, setActiveTab] = useState('all');
-  const [expandedId, setExpandedId] = useState(0); // Open first item by default
+  const [expandedId, setExpandedId] = useState(() => (faqs[0] ? String(faqs[0].id) : null));
 
   const categories = [
     { id: 'all', label: 'All Queries' },
@@ -26,64 +23,13 @@ export default function FAQSection() {
     { id: 'delivery', label: 'Delivery & Security' },
   ];
 
-  const faqs = [
-    {
-      id: 0,
-      category: 'engagement',
-      question: "What engagement models do you offer for software development?",
-      answer: "We provide three flexible engagement models tailored to your project requirements: 1) Dedicated Project Squads (full cross-functional teams integrated into your workflow), 2) Fixed-Scope Milestones (ideal for well-defined MVPs and platforms with agreed deliverables and timeline), and 3) Time & Materials / Staff Augmentation (scaling your in-house capabilities with senior niche developers on a monthly sprint basis).",
-      tag: "Engagement"
-    },
-    {
-      id: 1,
-      category: 'architecture',
-      question: "Who owns the Intellectual Property (IP) and source code?",
-      answer: "You retain 100% full ownership of all source code, IP rights, architecture blueprints, design files, and database schemas created during the project. Upon project handover and milestone settlements, all repositories, cloud deployments, and credentials are fully transferred to your organization with zero vendor lock-in.",
-      tag: "Legal & IP"
-    },
-    {
-      id: 2,
-      category: 'architecture',
-      question: "Can you take over or modernize our existing legacy codebase?",
-      answer: "Yes, absolutely. Our technical audit team conducts a comprehensive technical discovery including code quality benchmarks, security vulnerability assessments, and performance profiling. We can either incrementally refactor legacy architectures into microservices / modern Next.js/React frontends, or perform zero-downtime database and API migrations.",
-      tag: "Modernization"
-    },
-    {
-      id: 3,
-      category: 'delivery',
-      question: "What is your typical project delivery lifecycle and sprint rhythm?",
-      answer: "We operate on strict 2-week Agile sprint cycles. Every sprint includes sprint planning, daily asynchronous or live standups, continuous CI/CD staging deployments for your review, and end-of-sprint retrospective demos. You get direct access to our project leads via private Slack/Discord channels and Jira/Linear boards for full transparency.",
-      tag: "Agile Process"
-    },
-    {
-      id: 4,
-      category: 'delivery',
-      question: "How do you ensure enterprise-grade security and data privacy?",
-      answer: "Security is baked into our development lifecycle from Day 1. We enforce OWASP Top 10 security standards, automated static code analysis (SAST), end-to-end data encryption (AES-256 and TLS 1.3), role-based access control (RBAC), and SOC-2 / GDPR compliant infrastructure setups across AWS and GCP environments.",
-      tag: "Security & QA"
-    },
-    {
-      id: 5,
-      category: 'engagement',
-      question: "How quickly can you kick off a new software project?",
-      answer: "For dedicated project teams or fixed-scope projects, we typically complete technical discovery, resource allocation, and sprint zero kickoff within 5 to 10 business days. For urgent staff augmentation, we can onboard vetted senior specialists into your stack in as little as 48 to 72 hours.",
-      tag: "Kickoff"
-    },
-    {
-      id: 6,
-      category: 'architecture',
-      question: "How do you handle post-launch maintenance and 24/7 SLA support?",
-      answer: "We offer tiered post-launch warranty and SLA maintenance packages covering 24/7 uptime monitoring, serverless cloud scaling, emergency patch deployment, periodic security audits, and continuous feature roadmapping with guaranteed response times.",
-      tag: "Support & SLA"
-    }
-  ];
-
   const filteredFaqs = activeTab === 'all' 
     ? faqs 
     : faqs.filter(f => f.category === activeTab);
 
   const toggleAccordion = (id) => {
-    setExpandedId(prev => (prev === id ? null : id));
+    const key = String(id);
+    setExpandedId(prev => (prev === key ? null : key));
   };
 
   return (
@@ -152,7 +98,7 @@ export default function FAQSection() {
       {/* Accordion FAQ Container */}
       <div className="w-full max-w-4xl flex flex-col gap-4 mb-16">
         {filteredFaqs.map((faq, idx) => {
-          const isExpanded = expandedId === faq.id;
+          const isExpanded = expandedId === String(faq.id);
 
           return (
             <motion.div

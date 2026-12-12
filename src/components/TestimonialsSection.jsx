@@ -1,80 +1,40 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, Star, Quote, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { useCms } from '../context/CmsContext';
 
 export default function TestimonialsSection() {
-  const testimonials = [
-    {
-      id: 1,
-      quote: "Zavyora Tech transformed our legacy infrastructure into a high-concurrency cloud platform. Their team delivered the complete rebuild 3 weeks ahead of schedule with zero production downtime.",
-      author: "David Sterling",
-      role: "Chief Technology Officer",
-      company: "Apex Global FinTech",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-      rating: 5,
-      metric: "99.99% Uptime Achieved"
-    },
-    {
-      id: 2,
-      quote: "Their expertise in custom AI automation and Next.js full-stack development is unmatched. They built our customer intelligence engine that now handles over 2 million daily events seamlessly.",
-      author: "Elena Rostova",
-      role: "VP of Product",
-      company: "Novus Health Systems",
-      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
-      rating: 5,
-      metric: "3.2x Revenue Velocity"
-    },
-    {
-      id: 3,
-      quote: "From initial architectural discovery to mobile deployment on iOS and Android, Zavyora Tech acted as an elite extension of our core team. The UI/UX design and speed are simply world-class.",
-      author: "Marcus Vance",
-      role: "Founder & CEO",
-      company: "Stratix Logistics",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
-      rating: 5,
-      metric: "4.9★ App Store Rating"
-    },
-    {
-      id: 4,
-      quote: "Working with Zavyora Tech was a game changer for our SaaS platform. Their microservices and database sharding enabled us to scale seamlessly across 14 countries without a hitch.",
-      author: "Sophia Lindqvist",
-      role: "Head of Engineering",
-      company: "Nordic Cloud Labs",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
-      rating: 5,
-      metric: "14+ Global Markets"
-    },
-    {
-      id: 5,
-      quote: "The autonomous multi-agent reasoning workflows designed by Zavyora Tech automated 70% of our manual data processing within just 30 days. Remarkable execution and engineering caliber.",
-      author: "Tariq Al-Mansoor",
-      role: "Director of AI Strategy",
-      company: "Vanguard Capital",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-      rating: 5,
-      metric: "70% Workflow Automation"
-    }
-  ];
+  const { cms } = useCms();
+  const testimonials = cms.testimonials || [];
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
 
+  useEffect(() => {
+    if (testimonials.length > 0 && currentIndex >= testimonials.length) {
+      setCurrentIndex(0);
+    }
+  }, [testimonials.length, currentIndex]);
+
   // Auto-play timer
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || testimonials.length <= 1) return;
     const timer = setInterval(() => {
-      handleNext();
+      setDirection(1);
+      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, [currentIndex, isPaused]);
+  }, [currentIndex, isPaused, testimonials.length]);
 
   const handleNext = () => {
+    if (testimonials.length === 0) return;
     setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
 
   const handlePrev = () => {
+    if (testimonials.length === 0) return;
     setDirection(-1);
     setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
@@ -106,7 +66,8 @@ export default function TestimonialsSection() {
     })
   };
 
-  const currentItem = testimonials[currentIndex];
+  const currentItem = testimonials[currentIndex] || testimonials[0];
+  if (!currentItem) return null;
 
   return (
     <section 

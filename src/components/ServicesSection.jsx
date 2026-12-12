@@ -1,108 +1,38 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useSpring, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
   Globe, Smartphone, Brain, Palette, TrendingUp, Boxes, 
-  ArrowRight, CheckCircle2 
+  Code2, Cloud, Shield, Zap, ArrowRight, CheckCircle2 
 } from 'lucide-react';
+import { useCms } from '../context/CmsContext';
+
+const SERVICE_ICON_MAP = {
+  Globe,
+  Smartphone,
+  Brain,
+  Palette,
+  TrendingUp,
+  Boxes,
+  Code2,
+  Cloud,
+  Shield,
+  Zap,
+};
 
 export default function ServicesSection() {
+  const { cms } = useCms();
   const runwayRef = useRef(null);
   const [currentIdx, setCurrentIdx] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
-  const services = [
-    {
-      id: "web-dev",
-      number: "01",
-      name: "Web Development",
-      headline: "High-Performance Next.js & React Web Platforms",
-      overview: "Developing sub-second web applications, enterprise headless frontends, and scalable cloud APIs tailored to handle high concurrency with zero downtime.",
-      icon: Globe,
-      color: "#00A7E1",
-      tagline: "Modern Web Architecture",
-      points: [
-        "Next.js & React Full-Stack Architecture",
-        "Sub-second Core Web Vitals Optimization",
-        "Distributed Scalable Microservices & APIs"
-      ]
-    },
-    {
-      id: "app-dev",
-      number: "02",
-      name: "App Development",
-      headline: "Fluid Native-Performance iOS & Android Apps",
-      overview: "Building seamless cross-platform mobile ecosystems with Flutter and React Native, featuring smooth micro-animations, offline-first sync, and native device integration.",
-      icon: Smartphone,
-      color: "#6366F1",
-      tagline: "Cross-Platform Mobile",
-      points: [
-        "Flutter & React Native Unified Codebases",
-        "Offline-First Realtime Data Synchronization",
-        "Native Hardware & Biometrics Integration"
-      ]
-    },
-    {
-      id: "ai",
-      number: "03",
-      name: "Artificial Intelligence (AI)",
-      headline: "Autonomous LLMs, Multi-Agent Workflows & RAG",
-      overview: "Deploying enterprise-grade custom LLMs, intelligent automated pipelines, and high-velocity vector search systems that transform operations into automated intelligence.",
-      icon: Brain,
-      color: "#EC66B7",
-      tagline: "Enterprise AI Infrastructure",
-      points: [
-        "Custom LLMs & Enterprise Fine-Tuning",
-        "Production-Grade RAG & Vector Search Pipelines",
-        "Autonomous Multi-Agent Workflow Orchestration"
-      ]
-    },
-    {
-      id: "uiux",
-      number: "04",
-      name: "UI/UX Design",
-      headline: "Human-Centric Digital Interfaces & Design Systems",
-      overview: "Crafting intuitive visual experiences and comprehensive Figma design systems that turn complex user journeys into delightful, high-converting digital products.",
-      icon: Palette,
-      color: "#F59E0B",
-      tagline: "User Experience Design",
-      points: [
-        "End-to-End User Research & Wireframing",
-        "Comprehensive Figma Scalable Design Systems",
-        "High-Fidelity Interactive Motion Prototypes"
-      ]
-    },
-    {
-      id: "marketing",
-      number: "05",
-      name: "Digital Marketing",
-      headline: "Data-Driven Technical SEO & Growth Acquisition",
-      overview: "Accelerating brand compounding through algorithmic technical SEO, conversion rate optimization (CRO), and targeted acquisition funnels built to deliver measurable ROI.",
-      icon: TrendingUp,
-      color: "#10B981",
-      tagline: "Algorithmic Growth Compounding",
-      points: [
-        "Technical & Programmatic SEO Domination",
-        "Conversion Rate Optimization (CRO) Sprints",
-        "Full-Funnel Paid Acquisition & Analytics"
-      ]
-    },
-    {
-      id: "saas",
-      number: "06",
-      name: "SaaS Design & Labs",
-      headline: "Multi-Tenant B2B Cloud SaaS Architecture",
-      overview: "From rapid MVP prototyping to multi-tenant cloud platforms, automated billing engines, and frictionless onboarding flows designed to scale seamlessly.",
-      icon: Boxes,
-      color: "#00A7E1",
-      tagline: "Venture-Scale B2B SaaS",
-      points: [
-        "Multi-Tenant Database Architecture & Isolation",
-        "Automated Metered Stripe Billing Engines",
-        "Self-Serve Frictionless Workspace Portals"
-      ]
+  const services = cms.services || [];
+
+  useEffect(() => {
+    if (services.length > 0 && currentIdx >= services.length) {
+      setCurrentIdx(0);
     }
-  ];
+  }, [services.length, currentIdx]);
 
   // Track exact scroll progress through the sticky runway (100% compatible with Lenis, trackpads, scrollbar & touch)
   const { scrollYProgress } = useScroll({
@@ -120,6 +50,7 @@ export default function ServicesSection() {
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     // Only drive steps via scroll when sticky runway is active (desktop/tablet lg+)
     if (typeof window !== 'undefined' && window.innerWidth < 1024) return;
+    if (services.length === 0) return;
     const clamped = Math.max(0, Math.min(0.9999, latest));
     const nextIdx = Math.floor(clamped * services.length);
     if (nextIdx !== currentIdx) {
@@ -130,7 +61,7 @@ export default function ServicesSection() {
   // Clicking a service smoothly scrolls to its exact slot inside the runway on desktop
   const handleSelectService = (idx) => {
     setCurrentIdx(idx);
-    if (typeof window !== 'undefined' && window.innerWidth >= 1024 && runwayRef.current) {
+    if (typeof window !== 'undefined' && window.innerWidth >= 1024 && runwayRef.current && services.length > 0) {
       const rect = runwayRef.current.getBoundingClientRect();
       const runwayTop = window.scrollY + rect.top;
       const scrollableDistance = runwayRef.current.offsetHeight - window.innerHeight;
@@ -144,8 +75,11 @@ export default function ServicesSection() {
     }
   };
 
-  const current = services[currentIdx];
-  const ActiveIcon = current.icon;
+  const current = services[currentIdx] || services[0];
+  if (!current) return null;
+  const ActiveIcon = SERVICE_ICON_MAP[current.iconName] || Globe;
+  const totalDisplay = String(services.length).padStart(2, '0');
+  const currentNum = current.number || String(currentIdx + 1).padStart(2, '0');
 
   return (
     <section
@@ -167,7 +101,7 @@ export default function ServicesSection() {
           <div className="flex items-center gap-2 text-xs font-mono text-[#00A7E1] tracking-wider uppercase">
             <span className="w-2 h-2 rounded-full bg-[#00A7E1] animate-ping" />
             <span>
-              Scroll to explore services ({current.number} / 0{services.length})
+              Scroll to explore services ({currentNum} / {totalDisplay})
             </span>
           </div>
         </div>
@@ -225,7 +159,7 @@ export default function ServicesSection() {
                             ? 'text-[#00A7E1]/65'
                             : 'text-slate-600 group-hover:text-slate-400'
                       }`}>
-                        {item.number}
+                        {item.number || String(idx + 1).padStart(2, '0')}
                       </span>
                       <h3 className={`font-varino text-sm sm:text-base tracking-wide transition-all duration-300 ${
                         isActive
@@ -265,14 +199,14 @@ export default function ServicesSection() {
               >
                 {/* Background Watermark Number */}
                 <div className="absolute right-6 top-3 font-mono text-7xl font-black text-white/[0.04] select-none pointer-events-none">
-                  {current.number}
+                  {currentNum}
                 </div>
 
                 {/* Icon & Tag pill */}
                 <div className="flex items-center gap-3 mb-5">
                   <div
                     className="w-11 h-11 rounded-2xl flex items-center justify-center border border-white/15 bg-white/[0.05] shrink-0"
-                    style={{ color: current.color }}
+                    style={{ color: current.color || '#00A7E1' }}
                   >
                     <ActiveIcon className="w-5 h-5" />
                   </div>
@@ -293,7 +227,7 @@ export default function ServicesSection() {
 
                 {/* Clean Checklist */}
                 <div className="space-y-2.5 mb-7">
-                  {current.points.map((pt, i) => (
+                  {(current.points || []).map((pt, i) => (
                     <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200">
                       <CheckCircle2 className="w-4 h-4 text-[#00A7E1] shrink-0" />
                       <span>{pt}</span>
@@ -305,7 +239,7 @@ export default function ServicesSection() {
                 <div className="pt-5 border-t border-slate-800/80 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono text-slate-400 mr-1">
-                      SERVICE {current.number} / 0{services.length}
+                      SERVICE {currentNum} / {totalDisplay}
                     </span>
                     <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
                       {services.map((s, i) => (

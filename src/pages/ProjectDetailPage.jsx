@@ -6,86 +6,31 @@ import {
   Layers, Terminal, Globe, Calendar, ShieldCheck 
 } from 'lucide-react';
 import SectionDivider from '../components/SectionDivider';
+import { useCms } from '../context/CmsContext';
 
 export default function ProjectDetailPage() {
   const { id } = useParams();
+  const { cms } = useCms();
+  const allProjects = cms.projects || [];
+  const project =
+    allProjects.find((p) => String(p.id) === String(id)) || allProjects[0];
 
-  const projectsDatabase = {
-    '1': {
-      title: 'AETHER CLOUD PLATFORM',
-      subtitle: 'Enterprise SaaS / Infrastructure',
-      client: 'CloudScale Global Inc.',
-      timeline: '6 Months Deployment',
-      overview: 'Autonomous multi-cloud orchestrator providing resilient edge failovers, real-time telemetry pipelines, and automated zero-trust security meshes across global distributed data centers.',
-      challenge: 'The client faced frequent availability zone disruptions and high egress costs when shifting multi-region workloads between AWS and Google Cloud Platform.',
-      solution: 'We engineered an autonomous eBPF-driven routing fabric with sub-second failover detection, automated BGP routing, and an intuitive Next.js control plane interface.',
-      metrics: [
-        { label: "Daily Event Stream", val: "10M+" },
-        { label: "Failover Latency", val: "<45ms" },
-        { label: "Cloud Egress Reduction", val: "42%" },
-        { label: "Uptime SLA", val: "99.999%" }
-      ],
-      deliverables: [
-        "Distributed eBPF microservice mesh with mTLS encryption",
-        "Multi-cloud traffic failover daemon running on Go",
-        "Real-time Grafana telemetry dashboard and OpenTelemetry tracer",
-        "Terraform infrastructure-as-code modules for AWS and GCP"
-      ],
-      techStack: ['Next.js', 'Go', 'Kubernetes', 'GraphQL', 'Terraform', 'eBPF', 'PostgreSQL'],
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85',
-      accent: '#00A7E1'
-    },
-    '2': {
-      title: 'NEURAFLOW AGENTIC AI',
-      subtitle: 'Cognitive AI / Machine Learning',
-      client: 'Synthetix Intelligence',
-      timeline: '4 Months R&D',
-      overview: 'Enterprise-grade multi-agent reasoning architecture with custom RAG vector databases, low-latency reasoning engines, and automated workflows for Fortune 500 decision pipelines.',
-      challenge: 'Legal and financial analysts were spending 80+ hours weekly manually cross-verifying contracts and risk disclosures with high risk of human error.',
-      solution: 'We designed a multi-agent cognitive graph with hybrid vector reranking, BM25 keyword matching, and human-in-the-loop review overrides.',
-      metrics: [
-        { label: "Precision Rate", val: "99.4%" },
-        { label: "Vector Search Index", val: "<15ms" },
-        { label: "Time Saved Weekly", val: "85%" },
-        { label: "Supported Document Types", val: "250+" }
-      ],
-      deliverables: [
-        "LangGraph multi-agent cognitive orchestration pipeline",
-        "Isolated vector database with hybrid BM25 and Cohere reranker",
-        "Enterprise RBAC authorization layer with SOC-2 audit trails",
-        "Full-featured React web console with citation navigation"
-      ],
-      techStack: ['PyTorch', 'FastAPI', 'Pinecone', 'React', 'LangGraph', 'Docker', 'Tailwind'],
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85',
-      accent: '#6366F1'
-    },
-    '3': {
-      title: 'PULSEPAY FINTECH SUITE',
-      subtitle: 'Mobile / Cross-Platform Rails',
-      client: 'Veloce Banking Group',
-      timeline: '8 Months End-to-End',
-      overview: 'Next-generation biometric payment terminal and cross-platform mobile application with sub-second ledger settlement and interactive fraud prevention.',
-      challenge: 'Traditional payment rails suffered high transaction decline rates and slow settlement times during peak shopping holidays.',
-      solution: 'We architected an event-sourced distributed CQRS transaction ledger with real-time biometric verification and offline-first SQLite synchronization.',
-      metrics: [
-        { label: "Settlement Speed", val: "<150ms" },
-        { label: "Fraud Detection", val: "99.98%" },
-        { label: "Peak TPS Handled", val: "12,000" },
-        { label: "App Store Rating", val: "4.9 / 5.0" }
-      ],
-      deliverables: [
-        "Cross-platform Flutter mobile app for iOS & Android",
-        "Sub-second event-driven ledger on Apache Kafka and Node.js",
-        "PCI-DSS compliant biometric payment gateway integration",
-        "Admin risk management console with real-time transaction telemetry"
-      ],
-      techStack: ['Flutter', 'Node.js', 'Stripe', 'Redis', 'PostgreSQL', 'Kafka', 'Docker'],
-      image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1600&q=85',
-      accent: '#10B981'
-    }
-  };
+  if (!project) {
+    return (
+      <div className="w-full min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
+        <p className="text-slate-400 mb-4">Project not found.</p>
+        <Link to="/projects" className="text-[#00E5FF] underline">Back to Work &amp; Products</Link>
+      </div>
+    );
+  }
 
-  const project = projectsDatabase[id] || projectsDatabase['1'];
+  const deliverables = Array.isArray(project.deliverables) ? project.deliverables : [];
+  const techStack = Array.isArray(project.techStack)
+    ? project.techStack
+    : Array.isArray(project.tags)
+      ? project.tags
+      : [];
+  const accent = project.accent || '#00A7E1';
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -98,7 +43,7 @@ export default function ProjectDetailPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/60 to-[#030712]/90 pointer-events-none" />
         <div 
           className="absolute -top-24 left-1/2 -translate-x-1/2 w-[800px] h-[340px] rounded-full blur-[140px] pointer-events-none opacity-30"
-          style={{ backgroundColor: project.accent }}
+          style={{ backgroundColor: accent }}
         />
 
         <div className="relative z-10 w-full max-w-6xl mx-auto flex items-center justify-start mb-6">
@@ -125,9 +70,9 @@ export default function ProjectDetailPage() {
 
         {/* Project Meta Bar */}
         <div className="relative z-10 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-300 p-4 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-md">
-          <div><span className="text-slate-500 uppercase mr-1">Client:</span> <span className="text-white font-bold">{project.client}</span></div>
+          <div><span className="text-slate-500 uppercase mr-1">Client:</span> <span className="text-white font-bold">{project.client || 'Enterprise Partner'}</span></div>
           <div>•</div>
-          <div><span className="text-slate-500 uppercase mr-1">Timeline:</span> <span className="text-[#00E5FF] font-bold">{project.timeline}</span></div>
+          <div><span className="text-slate-500 uppercase mr-1">Timeline:</span> <span className="text-[#00E5FF] font-bold">{project.timeline || 'Production Delivery'}</span></div>
           <div>•</div>
           <div><span className="text-slate-500 uppercase mr-1">Category:</span> <span className="text-white font-bold">{project.subtitle}</span></div>
         </div>
@@ -145,29 +90,39 @@ export default function ProjectDetailPage() {
                 {project.overview}
               </p>
 
-              <h3 className="text-xl font-bold text-white mb-3">The Architectural Challenge</h3>
-              <p className="text-slate-300 font-light leading-relaxed mb-8">
-                {project.challenge}
-              </p>
+              {project.challenge && (
+                <>
+                  <h3 className="text-xl font-bold text-white mb-3">The Architectural Challenge</h3>
+                  <p className="text-slate-300 font-light leading-relaxed mb-8">
+                    {project.challenge}
+                  </p>
+                </>
+              )}
 
-              <h3 className="text-xl font-bold text-white mb-3">Our Engineering Solution</h3>
-              <p className="text-slate-300 font-light leading-relaxed">
-                {project.solution}
-              </p>
+              {project.solution && (
+                <>
+                  <h3 className="text-xl font-bold text-white mb-3">Our Technical Solution</h3>
+                  <p className="text-slate-300 font-light leading-relaxed">
+                    {project.solution}
+                  </p>
+                </>
+              )}
             </div>
 
             {/* Deliverables */}
-            <div className="p-8 sm:p-10 rounded-[32px] glassy-card border border-slate-800/80">
-              <h2 className="text-xl font-bold text-white mb-6">Key Engineering Deliverables</h2>
-              <div className="flex flex-col gap-4">
-                {project.deliverables.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" style={{ color: project.accent }} />
-                    <span className="text-sm text-slate-200 font-light leading-relaxed">{item}</span>
-                  </div>
-                ))}
+            {deliverables.length > 0 && (
+              <div className="p-8 sm:p-10 rounded-[32px] glassy-card border border-slate-800/80">
+                <h2 className="text-xl font-bold text-white mb-6">Key Deliverables</h2>
+                <div className="flex flex-col gap-4">
+                  {deliverables.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" style={{ color: accent }} />
+                      <span className="text-sm text-slate-200 font-light leading-relaxed">{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Right Column: Hero Image Preview & Tech Stack */}
@@ -186,7 +141,7 @@ export default function ProjectDetailPage() {
                 Technology Stack Used
               </h3>
               <div className="flex flex-wrap gap-2">
-                {project.techStack.map(t => (
+                {techStack.map(t => (
                   <span key={t} className="text-xs px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 font-mono">
                     {t}
                   </span>
@@ -204,7 +159,7 @@ export default function ProjectDetailPage() {
                 to="/contact"
                 className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#00A7E1] to-[#00E5FF] text-slate-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all mt-2 hover:shadow-lg hover:shadow-[#00A7E1]/20"
               >
-                <span>Initiate Discovery Call</span>
+                <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -213,7 +168,7 @@ export default function ProjectDetailPage() {
 
       </div>
 
-      <SectionDivider accent={project.accent} height={48} />
+      <SectionDivider accent={accent} height={48} />
     </div>
   );
 }

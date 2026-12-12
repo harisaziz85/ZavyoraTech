@@ -22,10 +22,15 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
-  # 1. Never rewrite API, well-known discovery files, or static assets
+  # Preserve Authorization header for PHP Bearer token authentication
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # 1. Never rewrite API, well-known discovery files, uploads, or static assets
   RewriteRule ^api/ - [L]
   RewriteRule ^\.well-known/ - [L]
   RewriteRule ^assets/ - [L]
+  RewriteRule ^uploads/ - [L]
 
   # 2. Content Negotiation: serve Markdown when an agent requests Accept: text/markdown
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
@@ -42,8 +47,8 @@ ErrorDocument 404 /404.html
 
   # 4. Rewrite ONLY real application routes to index.html (HTTP 200)
   RewriteRule ^$ /index.html [L]
-  RewriteRule ^(about|services|projects|blogs|faqs|contact|privacy-policy|terms-and-conditions)/?$ /index.html [L]
-  RewriteRule ^projects/[0-9]+/?$ /index.html [L]
+  RewriteRule ^(about|services|projects|blogs|faqs|contact|privacy-policy|terms-and-conditions|admin)/?$ /index.html [L]
+  RewriteRule ^projects/[a-zA-Z0-9-]+/?$ /index.html [L]
   RewriteRule ^products/[a-zA-Z0-9-]+/?$ /index.html [L]
   RewriteRule ^blogs/[a-zA-Z0-9-]+/?$ /index.html [L]
 
